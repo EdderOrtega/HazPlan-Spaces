@@ -1,0 +1,17 @@
+:root {
+  --purple: #7C3AED;
+  --purple-dark: #5B21B6;
+  --purple-light: #F3E8FF;
+  --white: #FFFFFF;
+  --text: #222222;
+  --content-width: 80rem;
+  --content-padding: clamp(1rem, 4vw, 2rem);
+
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--white);
+}
+
+body {
+  margin: 0;
+}

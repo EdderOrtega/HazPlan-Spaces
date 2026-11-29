@@ -1,0 +1,118 @@
+:root {
+  --header-height: 4.75rem;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--header-height);
+  border-bottom: 1px solid var(--purple-light);
+  background-color: var(--white);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-sizing: border-box;
+  max-width: var(--content-width);
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: var(--content-padding);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.header-brand:focus-visible {
+  outline: 2px solid var(--purple-dark);
+  outline-offset: 0.25rem;
+  border-radius: 0.5rem;
+}
+
+.header-logo {
+  display: flex;
+  flex: 0 0 2.75rem;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+  background-color: var(--purple);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.header-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  line-height: 1.3;
+}
+
+.header-name {
+  color: var(--purple-dark);
+  font-weight: 700;
+}
+
+.header-tagline {
+  font-size: 0.875rem;
+}
+
+.header-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.625rem;
+}
+
+.header-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--purple);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.header-button-outline {
+  background-color: var(--white);
+  color: var(--purple-dark);
+}
+
+.header-button-filled {
+  background-color: var(--purple);
+  color: var(--white);
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --header-height: 8.5rem;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+
+  .header-brand {
+    align-self: flex-start;
+  }
+
+  .header-button {
+    flex: 1;
+  }
+}

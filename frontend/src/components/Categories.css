@@ -1,0 +1,42 @@
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.875rem, 2.5vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-card {
+  overflow: hidden;
+  border: 1px solid var(--purple-light);
+  border-radius: 0.875rem;
+  background-color: var(--white);
+}
+
+.category-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background-color: var(--purple-light);
+}
+
+.category-card p {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  font-weight: 700;
+}
+
+@media (max-width: 58rem) {
+  .categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 22rem) {
+  .categories-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

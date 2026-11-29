@@ -1,0 +1,8 @@
+.recommendations p {
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: 0.875rem;
+  background-color: var(--purple-light);
+  color: var(--purple-dark);
+  line-height: 1.5;
+}

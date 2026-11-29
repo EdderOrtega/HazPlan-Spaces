@@ -1,0 +1,31 @@
+node_modules/
+dist/
+target/
+
+# Configuracion local y credenciales
+.env
+.env.*
+*.local
+application-local.*
+application-*.local.*
+application-secrets.*
+secrets/
+secrets.*
+credentials/
+credentials.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.npmrc
+settings.xml
+settings-security.xml
+
+# Archivos locales del editor y del sistema
+.idea/
+.vscode/
+*.iml
+*.log
+.DS_Store
+Thumbs.db
