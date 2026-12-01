@@ -1,4 +1,5 @@
 import Header from './components/Header.jsx'
+import PieDePagina from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
 
 function App() {
@@ -6,6 +7,7 @@ function App() {
     <>
       <Header />
       <Home />
+      <PieDePagina />
     </>
   )
 }

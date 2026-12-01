@@ -1,7 +1,6 @@
 .home {
   box-sizing: border-box;
-  min-height: 100vh;
-  min-height: 100svh;
+  flex-grow: 1;
   padding-top: var(--header-height);
 }
 
