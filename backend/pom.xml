@@ -18,7 +18,7 @@
     <description>Backend de HazPlan Spaces</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>22</java.version>
     </properties>
 
     <dependencies>

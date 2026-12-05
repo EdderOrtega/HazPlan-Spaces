@@ -29,3 +29,5 @@ settings-security.xml
 *.log
 .DS_Store
 Thumbs.db
+
+backend/uploads/
