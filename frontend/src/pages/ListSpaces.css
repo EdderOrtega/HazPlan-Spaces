@@ -1,0 +1,128 @@
+.contenedor-tabla-espacios {
+  overflow-x: auto;
+  border: 1px solid var(--purple-light);
+  border-radius: 0.875rem;
+}
+
+.tabla-espacios {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-espacios th,
+.tabla-espacios td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--purple-light);
+  overflow-wrap: anywhere;
+}
+
+.tabla-espacios thead {
+  background-color: var(--purple-light);
+  color: var(--purple-dark);
+}
+
+.tabla-espacios tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.tabla-espacios :is(th, td):last-child {
+  text-align: right;
+}
+
+.acciones-listado-espacios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.boton-editar-espacio,
+.boton-eliminar-espacio,
+.boton-cancelar-eliminacion {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--duracion-interaccion), color var(--duracion-interaccion);
+}
+
+.boton-editar-espacio {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  background-color: var(--purple);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.boton-editar-espacio:hover {
+  background-color: var(--purple-dark);
+}
+
+.boton-eliminar-espacio {
+  background-color: #B4232C;
+  color: var(--white);
+}
+
+.boton-eliminar-espacio:enabled:hover {
+  background-color: #8F1821;
+}
+
+.boton-eliminar-espacio:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.boton-cancelar-eliminacion {
+  border-color: var(--purple);
+  background-color: var(--white);
+  color: var(--purple-dark);
+}
+
+.boton-cancelar-eliminacion:hover {
+  background-color: var(--purple-light);
+}
+
+.boton-editar-espacio:focus-visible,
+.boton-eliminar-espacio:focus-visible,
+.boton-cancelar-eliminacion:focus-visible {
+  outline: 2px solid var(--purple-dark);
+  outline-offset: 2px;
+}
+
+.mensaje-listado {
+  padding: 0.875rem;
+  border-radius: 0.625rem;
+  background-color: var(--purple-light);
+  color: var(--purple-dark);
+}
+
+.confirmacion-eliminar-espacio {
+  box-sizing: border-box;
+  width: min(90vw, 27rem);
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background-color: var(--white);
+  color: var(--text);
+}
+
+.confirmacion-eliminar-espacio::backdrop {
+  background: rgb(34 34 34 / 65%);
+}
+
+.confirmacion-eliminar-espacio p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.acciones-eliminar-espacio {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}

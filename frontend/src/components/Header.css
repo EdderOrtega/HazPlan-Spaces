@@ -1,5 +1,5 @@
 :root {
-  --header-height: 4.75rem;
+  --header-height: 5rem;
 }
 
 .site-header {
@@ -43,15 +43,26 @@
 
 .header-logo {
   display: flex;
-  flex: 0 0 2.75rem;
+  flex: 0 0 3.125rem;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.625rem;
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: 0.75rem;
   background-color: var(--purple);
   color: var(--white);
-  font-weight: 700;
+  box-shadow: var(--sombra-tarjeta);
+  font-size: 1.125rem;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.header-brand:hover .header-logo {
+  background-color: var(--purple-dark);
+}
+
+.header-logo {
+  transition: background-color var(--duracion-interaccion);
 }
 
 .header-brand-text {

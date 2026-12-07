@@ -1,8 +1,20 @@
-.recommendations p {
+.estado-recomendaciones {
   margin: 0;
   padding: 1.25rem;
   border-radius: 0.875rem;
   background-color: var(--purple-light);
   color: var(--purple-dark);
   line-height: 1.5;
+}
+
+.cuadricula-espacios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+@media (width < 768px) {
+  .cuadricula-espacios {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

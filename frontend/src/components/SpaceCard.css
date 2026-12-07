@@ -1,0 +1,115 @@
+.tarjeta-espacio {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--purple-light);
+  border-radius: 1rem;
+  box-shadow: var(--sombra-tarjeta);
+  transition: box-shadow var(--duracion-interaccion), transform var(--duracion-interaccion);
+  background-color: var(--white);
+}
+
+.marco-foto-espacio {
+  overflow: hidden;
+}
+
+.foto-espacio {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform var(--duracion-interaccion);
+}
+
+.foto-espacio-vacia {
+  display: grid;
+  place-items: center;
+  background-color: var(--purple-light);
+  color: var(--purple-dark);
+  font-weight: 700;
+}
+
+.contenido-tarjeta-espacio {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(1rem, 2.5vw, 1.375rem);
+  overflow-wrap: anywhere;
+}
+
+.contenido-tarjeta-espacio h3 {
+  margin: 0;
+  color: var(--purple-dark);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.ubicacion-tarjeta-espacio,
+.descripcion-tarjeta-espacio {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ubicacion-tarjeta-espacio {
+  font-weight: 700;
+}
+
+.descripcion-tarjeta-espacio {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.pie-tarjeta-espacio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: auto;
+  padding-top: 0.625rem;
+  color: var(--purple-dark);
+}
+
+.enlace-detalle-espacio {
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--purple);
+  border-radius: 0.625rem;
+  background-color: var(--white);
+  color: var(--purple-dark);
+  text-decoration: none;
+  transition: background-color var(--duracion-interaccion), color var(--duracion-interaccion);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.enlace-detalle-espacio:hover {
+  background-color: var(--purple-dark);
+  color: var(--white);
+}
+
+.enlace-detalle-espacio:focus-visible,
+.volver-detalle:focus-visible {
+  outline: 2px solid var(--purple-dark);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .tarjeta-espacio:hover {
+    box-shadow: var(--sombra-tarjeta-elevada);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tarjeta-espacio:hover {
+    transform: translateY(-3px);
+  }
+
+  .tarjeta-espacio:hover img {
+    transform: scale(1.045);
+  }
+}

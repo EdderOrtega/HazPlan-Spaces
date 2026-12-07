@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -55,13 +56,30 @@ public class SpaceController {
         } catch (IllegalArgumentException error) {
             return ResponseEntity.badRequest().body(Map.of("mensaje", error.getMessage()));
         } catch (DataIntegrityViolationException error) {
-            Throwable causa = error.getMostSpecificCause();
-            if (error instanceof DuplicateKeyException
-                    || (causa instanceof SQLException errorSql && errorSql.getErrorCode() == CODIGO_MYSQL_CLAVE_DUPLICADA)) {
-                return ResponseEntity.badRequest().body(Map.of("mensaje", "Ya existe un espacio con ese nombre"));
-            }
-            return ResponseEntity.badRequest().body(Map.of("mensaje", "No se pudo registrar el espacio. Revisa los datos enviados."));
+            return errorDeIntegridad(error, "No se pudo registrar el espacio. Revisa los datos enviados.");
         }
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> actualizarEspacio(@PathVariable("id") Long id, @RequestBody Space espacio) {
+        try {
+            return ResponseEntity.ok(servicio.updateSpace(id, espacio));
+        } catch (NoSuchElementException error) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensaje", error.getMessage()));
+        } catch (IllegalArgumentException error) {
+            return ResponseEntity.badRequest().body(Map.of("mensaje", error.getMessage()));
+        } catch (DataIntegrityViolationException error) {
+            return errorDeIntegridad(error, "No se pudo actualizar el espacio. Revisa los datos enviados.");
+        }
+    }
+
+    private ResponseEntity<Map<String, String>> errorDeIntegridad(DataIntegrityViolationException error, String mensaje) {
+        Throwable causa = error.getMostSpecificCause();
+        if (error instanceof DuplicateKeyException
+                || (causa instanceof SQLException errorSql && errorSql.getErrorCode() == CODIGO_MYSQL_CLAVE_DUPLICADA)) {
+            return ResponseEntity.badRequest().body(Map.of("mensaje", "Ya existe un espacio con ese nombre"));
+        }
+        return ResponseEntity.badRequest().body(Map.of("mensaje", mensaje));
     }
 
     @DeleteMapping("/{id}")

@@ -1,0 +1,65 @@
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.resumen-paginacion {
+  margin: 0;
+  color: var(--purple-dark);
+  line-height: 1.5;
+}
+
+.controles-paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.controles-paginacion button {
+  box-sizing: border-box;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--purple);
+  border-radius: 0.625rem;
+  background-color: var(--white);
+  color: var(--purple-dark);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--duracion-interaccion),
+    color var(--duracion-interaccion), border-color var(--duracion-interaccion);
+}
+
+.controles-paginacion button:enabled:hover {
+  background-color: var(--purple-light);
+}
+
+.controles-paginacion button:focus-visible {
+  outline: 2px solid var(--purple-dark);
+  outline-offset: 2px;
+}
+
+.controles-paginacion button:disabled {
+  border-color: var(--purple-light);
+  background-color: var(--purple-light);
+  cursor: default;
+}
+
+.controles-paginacion button[aria-current='page'] {
+  border-color: var(--purple-dark);
+  background-color: var(--purple-dark);
+  color: var(--white);
+}
+
+@media (width < 768px) {
+  .paginacion {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

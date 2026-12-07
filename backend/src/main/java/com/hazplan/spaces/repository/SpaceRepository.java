@@ -8,4 +8,6 @@ import org.springframework.stereotype.Repository;
 public interface SpaceRepository extends JpaRepository<Space, Long> {
 
     boolean existsByName(String name);
+
+    boolean existsByNameAndIdNot(String name, Long id);
 }

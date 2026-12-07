@@ -1,5 +1,5 @@
 .search-section {
-  background-color: var(--purple-dark);
+  background: linear-gradient(118deg, var(--purple-dark), var(--purple));
   color: var(--white);
 }
 
@@ -7,12 +7,12 @@
   box-sizing: border-box;
   max-width: var(--content-width);
   margin-inline: auto;
-  padding: clamp(2.75rem, 5vw, 4.75rem) var(--content-padding);
+  padding: clamp(2.875rem, 5.5vw, 5.25rem) var(--content-padding);
 }
 
 .search-content h1 {
   margin: 0;
-  font-size: clamp(2.125rem, 4.6vw, 3.75rem);
+  font-size: clamp(2.125rem, 4.8vw, 4rem);
   line-height: 1.08;
   letter-spacing: -0.04em;
   text-wrap: balance;
@@ -31,9 +31,10 @@
   align-items: flex-end;
   gap: 0.75rem;
   box-sizing: border-box;
-  max-width: 55rem;
-  padding: 0.875rem;
-  border-radius: 0.875rem;
+  max-width: 61rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgb(34 34 34 / 16%);
   background-color: var(--white);
   color: var(--text);
 }
@@ -55,7 +56,7 @@
 .search-field input,
 .search-form button {
   box-sizing: border-box;
-  min-height: 2.75rem;
+  min-height: 3rem;
   border: 1px solid var(--purple);
   border-radius: 0.5rem;
   font: inherit;
@@ -76,10 +77,11 @@
   background-color: var(--purple);
   color: var(--white);
   cursor: pointer;
+  transition: background-color var(--duracion-interaccion);
   font-weight: 700;
 }
 
-.search-form button:hover {
+.search-form button:enabled:hover {
   background-color: var(--purple-dark);
 }
 
