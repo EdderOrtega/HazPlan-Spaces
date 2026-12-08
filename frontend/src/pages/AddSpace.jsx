@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { enviarPeticion, obtenerErrorFotografia, obtenerErroresCampos } from './formularioEspacio.js'
+import { enviarPeticion } from '../services/api.js'
+import { obtenerErrorFotografia, obtenerErroresCampos } from './formularioEspacio.js'
 import './AddSpace.css'
 
-const API_ESPACIOS = 'http://localhost:8080/api/spaces'
+const API_ESPACIOS = '/api/spaces'
 const CAMPOS_INICIALES = { nombre: '', descripcion: '', ubicacion: '', precio: '' }
 
 function VistaPrevia({ fotografia, retirar, bloqueada }) {

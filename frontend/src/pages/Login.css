@@ -1,0 +1,8 @@
+.pagina-login .tarjeta-registro {
+  width: min(100%, 29rem);
+}
+
+.estado-login {
+  margin: 0;
+  text-align: center;
+}

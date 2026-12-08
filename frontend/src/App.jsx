@@ -1,4 +1,5 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import AdminRoute from './components/AdminRoute.jsx'
 import Header from './components/Header.jsx'
 import PieDePagina from './components/Footer.jsx'
 import AddSpace from './pages/AddSpace.jsx'
@@ -6,7 +7,19 @@ import Admin from './pages/Admin.jsx'
 import EditSpace from './pages/EditSpace.jsx'
 import Home from './pages/Home.jsx'
 import ListSpaces from './pages/ListSpaces.jsx'
+import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
 import SpaceDetails from './pages/SpaceDetails.jsx'
+import { useAuth } from './context/AuthContext.jsx'
+
+function SoloVisitantes() {
+  const { autenticado, cargando } = useAuth()
+  if (autenticado) return <Navigate to="/" replace />
+  if (cargando) {
+    return <main className="pagina-registro"><p className="estado-login" role="status">Comprobando sesión…</p></main>
+  }
+  return <Outlet />
+}
 
 function App() {
   return (
@@ -14,12 +27,18 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route element={<SoloVisitantes />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Register />} />
+        </Route>
         <Route path="/espacios/:id" element={<SpaceDetails />} />
-        <Route path="/administración" element={<Admin />} />
-        <Route path="/administracion" element={<Admin />} />
-        <Route path="/administracion/agregar" element={<Admin><AddSpace /></Admin>} />
-        <Route path="/administracion/espacios" element={<Admin><ListSpaces /></Admin>} />
-        <Route path="/administracion/espacios/:id/editar" element={<Admin><EditSpace /></Admin>} />
+        <Route element={<AdminRoute />}>
+          <Route path="/administración" element={<Admin />} />
+          <Route path="/administracion" element={<Admin />} />
+          <Route path="/administracion/agregar" element={<Admin><AddSpace /></Admin>} />
+          <Route path="/administracion/espacios" element={<Admin><ListSpaces /></Admin>} />
+          <Route path="/administracion/espacios/:id/editar" element={<Admin><EditSpace /></Admin>} />
+        </Route>
       </Routes>
       <PieDePagina />
     </>

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { enviarPeticion, obtenerErrorFotografia, obtenerErroresCampos } from './formularioEspacio.js'
+import { enviarPeticion, ORIGEN_API } from '../services/api.js'
+import { obtenerErrorFotografia, obtenerErroresCampos } from './formularioEspacio.js'
 import './AddSpace.css'
 import './EditSpace.css'
 
 const URL_LISTADO = '/administracion/espacios'
-const API_ESPACIOS = 'http://localhost:8080/api/spaces'
+const API_ESPACIOS = '/api/spaces'
 
 function EditSpace() {
   const { id } = useParams()
@@ -212,7 +213,7 @@ function FormularioEdicion({ id }) {
                   if (!nombre || nombre === '.' || nombre === '..') return null
                   return (
                     <li key={foto.id} className="vista-foto">
-                      <img src={urlImagenes + '/' + encodeURIComponent(nombre)}
+                      <img src={ORIGEN_API + urlImagenes + '/' + encodeURIComponent(nombre)}
                         alt={'Fotografía ' + (indice + 1) + ' del espacio'} loading="lazy" />
                     </li>
                   )

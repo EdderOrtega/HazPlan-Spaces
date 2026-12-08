@@ -126,6 +126,37 @@
   outline-offset: 3px;
 }
 
+.aviso-acceso-administracion {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--purple-light);
+  border-radius: 0.875rem;
+  background-color: var(--white);
+}
+
+.aviso-acceso-administracion p {
+  margin: 0.875rem 0 1.5rem;
+  line-height: 1.5;
+}
+
+.aviso-acceso-administracion a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+  background-color: var(--purple);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--duracion-interaccion);
+}
+
+.aviso-acceso-administracion a:hover {
+  background-color: var(--purple-dark);
+}
+
 @media (min-width: 768px) {
   .aviso-administracion-movil {
     display: none;

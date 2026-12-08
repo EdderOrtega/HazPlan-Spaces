@@ -1,22 +1,6 @@
 const LIMITE_FOTO = 5 * 1024 * 1024
 const TIPOS_FOTO = ['image/jpeg', 'image/png']
 
-export async function enviarPeticion(url, opciones, mensajeError) {
-  let respuesta
-  try {
-    respuesta = await fetch(url, opciones)
-  } catch {
-    throw new Error('No se pudo conectar con el servidor.')
-  }
-
-  if (!respuesta.ok) {
-    const error = await respuesta.json().catch(() => null)
-    const mensaje = error?.mensaje ?? error?.message
-    throw new Error(typeof mensaje === 'string' && mensaje.trim() ? mensaje : mensajeError)
-  }
-  return respuesta
-}
-
 export function obtenerErrorFotografia(archivo) {
   if (!TIPOS_FOTO.includes(archivo.type)) {
     return archivo.name + ': solo se permiten fotos JPEG o PNG.'

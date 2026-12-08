@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { enviarPeticion } from '../services/api.js'
 import './ListSpaces.css'
 
-const API_ESPACIOS = 'http://localhost:8080/api/spaces'
+const API_ESPACIOS = '/api/spaces'
+const ERROR_LISTADO = 'No se pudieron cargar los espacios. Comprueba tu conexión e inténtalo de nuevo.'
 
 function ListSpaces() {
   const [listado, setListado] = useState({ estado: 'cargando', espacios: [] })
@@ -16,13 +18,15 @@ function ListSpaces() {
 
     async function cargarEspacios() {
       try {
-        const respuesta = await fetch(API_ESPACIOS, { signal: controlador.signal })
-        if (!respuesta.ok) throw new Error()
+        const respuesta = await enviarPeticion(API_ESPACIOS, { signal: controlador.signal }, ERROR_LISTADO)
         const espacios = await respuesta.json()
-        if (!Array.isArray(espacios)) throw new Error()
+        if (!Array.isArray(espacios)) throw new Error(ERROR_LISTADO)
         if (!controlador.signal.aborted) setListado({ estado: 'listo', espacios })
-      } catch {
-        if (!controlador.signal.aborted) setListado({ estado: 'error', espacios: [] })
+      } catch (error) {
+        if (!controlador.signal.aborted) {
+          const mensaje = error.status === 401 || error.status === 403 ? error.message : ERROR_LISTADO
+          setListado({ estado: 'error', espacios: [], mensaje })
+        }
       }
     }
 
@@ -43,20 +47,15 @@ function ListSpaces() {
     confirmacion.current.close()
 
     try {
-      const respuesta = await fetch(API_ESPACIOS + '/' + encodeURIComponent(id), { method: 'DELETE' })
-      if (!respuesta.ok) {
-        const error = await respuesta.json().catch(() => null)
-        setMensaje({ error: true, texto: error?.mensaje || 'No se pudo eliminar el espacio.' })
-        return
-      }
+      await enviarPeticion(API_ESPACIOS + '/' + encodeURIComponent(id), { method: 'DELETE' }, 'No se pudo eliminar el espacio.')
 
       setListado(anterior => ({
         ...anterior,
         espacios: anterior.espacios.filter(espacio => espacio.id !== id),
       }))
       setMensaje({ error: false, texto: 'Se eliminó «' + name + '».' })
-    } catch {
-      setMensaje({ error: true, texto: 'No se pudo conectar con el servidor. No se confirmó la eliminación.' })
+    } catch (error) {
+      setMensaje({ error: true, texto: error.message })
     } finally {
       setEliminando(null)
     }
@@ -67,7 +66,7 @@ function ListSpaces() {
       <h1 id="titulo-administracion">Lista de espacios</h1>
       {listado.estado === 'cargando' && <p role="status">Cargando espacios…</p>}
       {listado.estado === 'error' && (
-        <p className="mensaje-listado" role="alert">No se pudieron cargar los espacios. Comprueba tu conexión e inténtalo de nuevo.</p>
+        <p className="mensaje-listado" role="alert">{listado.mensaje}</p>
       )}
       {listado.estado === 'listo' && (
         <p role="status">Total de espacios registrados: <strong>{listado.espacios.length}</strong></p>
