@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import CategorySelect from '../components/CategorySelect.jsx'
+import FeatureSelect from '../components/FeatureSelect.jsx'
 import { enviarPeticion } from '../services/api.js'
 import { obtenerErrorFotografia, obtenerErroresCampos } from './formularioEspacio.js'
 import './AddSpace.css'
 
 const API_ESPACIOS = '/api/spaces'
-const CAMPOS_INICIALES = { nombre: '', descripcion: '', ubicacion: '', precio: '' }
+const CAMPOS_INICIALES = { nombre: '', descripcion: '', ubicacion: '', precio: '', categoria: '' }
 
 function VistaPrevia({ fotografia, retirar, bloqueada }) {
   const [url, setUrl] = useState('')
@@ -30,6 +32,7 @@ function VistaPrevia({ fotografia, retirar, bloqueada }) {
 
 function AddSpace() {
   const [campos, setCampos] = useState(CAMPOS_INICIALES)
+  const [idsCaracteristicas, setIdsCaracteristicas] = useState([])
   const [fotografias, setFotografias] = useState([])
   const [errores, setErrores] = useState({})
   const [erroresFotos, setErroresFotos] = useState([])
@@ -98,6 +101,8 @@ function AddSpace() {
             description: campos.descripcion.trim(),
             location: campos.ubicacion.trim(),
             price: Number(campos.precio),
+            categoryId: campos.categoria ? Number(campos.categoria) : null,
+            featureIds: idsCaracteristicas,
           }),
         }, 'No se pudo registrar el espacio.')
 
@@ -134,6 +139,7 @@ function AddSpace() {
       }
 
       setCampos(CAMPOS_INICIALES)
+      setIdsCaracteristicas([])
       setFotografias([])
       setErroresFotos([])
       setIdEspacio(null)
@@ -184,6 +190,12 @@ function AddSpace() {
             {errores.precio && <p className="error-espacio" id="error-precio" role="alert">{errores.precio}</p>}
           </div>
         </div>
+
+        <CategorySelect id="espacio-categoria" valor={campos.categoria} bloqueado={bloqueado} onChange={cambiarCampo} />
+        <FeatureSelect ids={idsCaracteristicas} bloqueado={bloqueado} onChange={ids => {
+          setIdsCaracteristicas(ids)
+          setResultado(null)
+        }} />
 
         <div className="campo-espacio">
           <label htmlFor="espacio-fotografias">Fotografías</label>

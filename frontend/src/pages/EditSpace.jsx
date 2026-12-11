@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import CategorySelect from '../components/CategorySelect.jsx'
+import FeatureSelect from '../components/FeatureSelect.jsx'
 import { enviarPeticion, ORIGEN_API } from '../services/api.js'
 import { obtenerErrorFotografia, obtenerErroresCampos } from './formularioEspacio.js'
 import './AddSpace.css'
@@ -17,6 +19,8 @@ function FormularioEdicion({ id }) {
   const urlEspacio = API_ESPACIOS + '/' + encodeURIComponent(id)
   const urlImagenes = urlEspacio + '/images'
   const [campos, setCampos] = useState(null)
+  const [caracteristicasActuales, setCaracteristicasActuales] = useState([])
+  const [idsCaracteristicas, setIdsCaracteristicas] = useState(null)
   const [fotosGuardadas, setFotosGuardadas] = useState([])
   const [fotosPendientes, setFotosPendientes] = useState([])
   const [errorCarga, setErrorCarga] = useState(null)
@@ -50,7 +54,10 @@ function FormularioEdicion({ id }) {
           descripcion: espacio.description,
           ubicacion: espacio.location,
           precio: String(espacio.price),
+          categoria: espacio.category?.id == null ? '' : String(espacio.category.id),
+          categoriaActual: espacio.category,
         })
+        setCaracteristicasActuales(Array.isArray(espacio.features) ? espacio.features : [])
         setFotosGuardadas(fotos)
       } catch (error) {
         if (!controlador.signal.aborted) setErrorCarga(error.message)
@@ -103,7 +110,7 @@ function FormularioEdicion({ id }) {
     setGuardando(true)
     try {
       if (!soloFotografias) {
-        await enviarPeticion(urlEspacio, {
+        const respuesta = await enviarPeticion(urlEspacio, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -111,8 +118,15 @@ function FormularioEdicion({ id }) {
             description: campos.descripcion.trim(),
             location: campos.ubicacion.trim(),
             price: Number(campos.precio),
+            categoryId: campos.categoria ? Number(campos.categoria) : null,
+            ...(idsCaracteristicas === null ? {} : { featureIds: idsCaracteristicas }),
           }),
         }, 'No se pudieron guardar los cambios.')
+        const espacio = await respuesta.json().catch(() => null)
+        if (Array.isArray(espacio?.features)) {
+          setCaracteristicasActuales(espacio.features)
+          setIdsCaracteristicas(null)
+        }
       }
 
       const fallos = []
@@ -201,6 +215,14 @@ function FormularioEdicion({ id }) {
               {errores.precio && <p className="error-espacio" id="error-editar-precio" role="alert">{errores.precio}</p>}
             </div>
           </div>
+
+          <CategorySelect id="editar-categoria" valor={campos.categoria} categoriaActual={campos.categoriaActual}
+            bloqueado={camposBloqueados} onChange={cambiarCampo} />
+          <FeatureSelect ids={idsCaracteristicas ?? caracteristicasActuales.map(({ id }) => id)}
+            iniciales={caracteristicasActuales} bloqueado={camposBloqueados} onChange={ids => {
+              setIdsCaracteristicas(ids)
+              setResultado(null)
+            }} />
 
           <section className="campo-espacio fotos-de-edicion" aria-labelledby="titulo-fotos-guardadas">
             <h2 id="titulo-fotos-guardadas">Fotografías guardadas</h2>

@@ -5,9 +5,16 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "spaces")
@@ -28,6 +35,18 @@ public class Space {
 
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
+
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
+
+    @ManyToMany
+    @JoinTable(name = "space_features",
+            joinColumns = @JoinColumn(name = "space_id", nullable = false),
+            inverseJoinColumns = @JoinColumn(name = "feature_id", nullable = false),
+            uniqueConstraints = @UniqueConstraint(name = "uk_space_features_space_feature",
+                    columnNames = {"space_id", "feature_id"}))
+    private Set<Feature> features = new HashSet<>();
 
     public Space() {
     }
@@ -77,5 +96,17 @@ public class Space {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public Set<Feature> getFeatures() {
+        return features;
     }
 }

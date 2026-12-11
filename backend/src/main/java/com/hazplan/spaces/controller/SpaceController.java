@@ -1,5 +1,8 @@
 package com.hazplan.spaces.controller;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.hazplan.spaces.model.Space;
 import com.hazplan.spaces.service.SpaceService;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -16,10 +19,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/spaces")
@@ -49,9 +55,10 @@ public class SpaceController {
     }
 
     @PostMapping
-    public ResponseEntity<?> crearEspacio(@RequestBody Space espacio) {
+    public ResponseEntity<?> crearEspacio(@RequestBody SolicitudEspacio datos) {
         try {
-            Space espacioCreado = servicio.createSpace(espacio);
+            Space espacio = new Space(datos.nombre, datos.descripcion, datos.ubicacion, datos.precio);
+            Space espacioCreado = servicio.createSpace(espacio, datos.idCategoria(), datos.idsCaracteristicas());
             return ResponseEntity.status(HttpStatus.CREATED).body(espacioCreado);
         } catch (IllegalArgumentException error) {
             return ResponseEntity.badRequest().body(Map.of("mensaje", error.getMessage()));
@@ -61,9 +68,11 @@ public class SpaceController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizarEspacio(@PathVariable("id") Long id, @RequestBody Space espacio) {
+    public ResponseEntity<?> actualizarEspacio(@PathVariable("id") Long id, @RequestBody SolicitudEspacio datos) {
         try {
-            return ResponseEntity.ok(servicio.updateSpace(id, espacio));
+            Space espacio = new Space(datos.nombre, datos.descripcion, datos.ubicacion, datos.precio);
+            return ResponseEntity.ok(servicio.updateSpace(id, espacio, datos.idCategoria(),
+                    datos.modificarCategoria, datos.idsCaracteristicas()));
         } catch (NoSuchElementException error) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensaje", error.getMessage()));
         } catch (IllegalArgumentException error) {
@@ -89,6 +98,60 @@ public class SpaceController {
             return ResponseEntity.noContent().build();
         } catch (NoSuchElementException error) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensaje", error.getMessage()));
+        }
+    }
+
+    private static class SolicitudEspacio {
+        @JsonProperty("name")
+        private String nombre;
+        @JsonProperty("description")
+        private String descripcion;
+        @JsonProperty("location")
+        private String ubicacion;
+        @JsonProperty("price")
+        private BigDecimal precio;
+        private JsonNode categoria;
+        private boolean modificarCategoria;
+        private JsonNode caracteristicas;
+        private boolean modificarCaracteristicas;
+
+        @JsonSetter("categoryId")
+        public void recibirCategoria(JsonNode valor) {
+            categoria = valor;
+            modificarCategoria = true;
+        }
+
+        @JsonSetter("featureIds")
+        public void recibirCaracteristicas(JsonNode valor) {
+            caracteristicas = valor;
+            modificarCaracteristicas = true;
+        }
+
+        private Set<Long> idsCaracteristicas() {
+            if (!modificarCaracteristicas) {
+                return null;
+            }
+            if (caracteristicas == null || !caracteristicas.isArray()) {
+                throw new IllegalArgumentException("featureIds debe ser una lista de identificadores enteros positivos.");
+            }
+            Set<Long> ids = new HashSet<>();
+            for (JsonNode id : caracteristicas) {
+                if (!id.isIntegralNumber() || !id.canConvertToLong() || id.longValue() <= 0) {
+                    throw new IllegalArgumentException("Cada ID de featureIds debe ser un entero positivo.");
+                }
+                ids.add(id.longValue());
+            }
+            return ids;
+        }
+
+        private Long idCategoria() {
+            if (categoria == null || categoria.isNull()) {
+                return null;
+            }
+            if (!categoria.isIntegralNumber() || !categoria.canConvertToLong() || categoria.longValue() <= 0) {
+                throw new IllegalArgumentException("categoryId debe ser un identificador entero positivo.");
+            }
+            return categoria.longValue();
         }
     }
 }

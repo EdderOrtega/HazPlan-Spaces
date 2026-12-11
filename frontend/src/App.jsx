@@ -2,8 +2,12 @@ import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import AdminRoute from './components/AdminRoute.jsx'
 import Header from './components/Header.jsx'
 import PieDePagina from './components/Footer.jsx'
+import AddCategory from './pages/AddCategory.jsx'
 import AddSpace from './pages/AddSpace.jsx'
 import Admin from './pages/Admin.jsx'
+import AdminCategories from './pages/AdminCategories.jsx'
+import AdminFeatures from './pages/AdminFeatures.jsx'
+import AdminUsers from './pages/AdminUsers.jsx'
 import EditSpace from './pages/EditSpace.jsx'
 import Home from './pages/Home.jsx'
 import ListSpaces from './pages/ListSpaces.jsx'
@@ -38,6 +42,10 @@ function App() {
           <Route path="/administracion/agregar" element={<Admin><AddSpace /></Admin>} />
           <Route path="/administracion/espacios" element={<Admin><ListSpaces /></Admin>} />
           <Route path="/administracion/espacios/:id/editar" element={<Admin><EditSpace /></Admin>} />
+          <Route path="/administracion/usuarios" element={<Admin><AdminUsers /></Admin>} />
+          <Route path="/administracion/categorias" element={<Admin><AdminCategories /></Admin>} />
+          <Route path="/administracion/categorias/agregar" element={<Admin><AddCategory /></Admin>} />
+          <Route path="/administracion/caracteristicas" element={<Admin><AdminFeatures /></Admin>} />
         </Route>
       </Routes>
       <PieDePagina />

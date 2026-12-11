@@ -78,13 +78,14 @@ function ListSpaces() {
         <div className="contenedor-tabla-espacios">
           <table className="tabla-espacios" aria-labelledby="titulo-administracion">
             <thead>
-              <tr><th scope="col">ID</th><th scope="col">Nombre</th><th scope="col">Acciones</th></tr>
+              <tr><th scope="col">ID</th><th scope="col">Nombre</th><th scope="col">Categoría</th><th scope="col">Acciones</th></tr>
             </thead>
             <tbody>
               {listado.espacios.map(espacio => (
                 <tr key={espacio.id}>
                   <td>{espacio.id}</td>
                   <th scope="row">{espacio.name}</th>
+                  <td>{espacio.category?.title ?? 'Sin categoría'}</td>
                   <td>
                     <div className="acciones-listado-espacios">
                       <Link className="boton-editar-espacio"

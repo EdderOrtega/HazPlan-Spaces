@@ -55,7 +55,11 @@ export async function enviarPeticion(ruta, opciones = {}, mensajeError = 'No se 
   }
 
   const respuesta = await solicitar(ruta, { ...opciones, method: metodo, headers: cabeceras })
-  if (respuesta.status === 401 && modificacion && (ruta === '/api/spaces' || ruta.startsWith('/api/spaces/'))) {
+  const panelEspacios = modificacion && (ruta === '/api/spaces' || ruta.startsWith('/api/spaces/'))
+  const panelUsuarios = ruta === '/api/users' || ruta.startsWith('/api/users/')
+  const panelCategorias = modificacion && ruta === '/api/categories'
+  const panelCaracteristicas = modificacion && (ruta === '/api/features' || ruta.startsWith('/api/features/'))
+  if (respuesta.status === 401 && (panelEspacios || panelUsuarios || panelCategorias || panelCaracteristicas)) {
     eventosSesion.dispatchEvent(new Event('expirada'))
   }
   await comprobarRespuesta(respuesta, mensajeError)

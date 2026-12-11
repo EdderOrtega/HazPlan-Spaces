@@ -7,6 +7,9 @@ function Admin({ children }) {
         <Link to="/administracion" aria-current={children ? undefined : 'page'}>Inicio del panel</Link>
         <NavLink to="/administracion/agregar">Agregar espacio</NavLink>
         <NavLink to="/administracion/espacios">Lista de espacios</NavLink>
+        <NavLink to="/administracion/categorias">Categorías</NavLink>
+        <NavLink to="/administracion/caracteristicas">Características</NavLink>
+        <NavLink to="/administracion/usuarios">Usuarios</NavLink>
         <Link to="/" className="regresar-al-inicio">Regresar a la página principal</Link>
       </nav>
 

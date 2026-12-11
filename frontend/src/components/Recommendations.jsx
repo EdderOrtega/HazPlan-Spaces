@@ -21,9 +21,8 @@ function ordenarEspacios(espacios) {
   return unicos
 }
 
-function Recommendations() {
+function Recommendations({ seleccionadas, paginaActual, onCambiarPagina }) {
   const [catalogo, setCatalogo] = useState({ estado: 'cargando', espacios: [] })
-  const [paginaActual, setPaginaActual] = useState(1)
 
   useEffect(() => {
     const controlador = new AbortController()
@@ -50,9 +49,14 @@ function Recommendations() {
   }, [])
 
   const totalEspacios = catalogo.espacios.length
-  const totalPaginas = Math.ceil(totalEspacios / ESPACIOS_POR_PAGINA)
+  const filtrando = seleccionadas.length > 0
+  const filtrados = filtrando
+    ? catalogo.espacios.filter(espacio => seleccionadas.includes(espacio.category?.id))
+    : catalogo.espacios
+  const totalFiltrados = filtrados.length
+  const totalPaginas = Math.ceil(totalFiltrados / ESPACIOS_POR_PAGINA)
   const inicio = (paginaActual - 1) * ESPACIOS_POR_PAGINA
-  const visibles = catalogo.espacios.slice(inicio, inicio + ESPACIOS_POR_PAGINA)
+  const visibles = filtrados.slice(inicio, inicio + ESPACIOS_POR_PAGINA)
 
   return (
     <section className="recommendations" aria-labelledby="recommendations-title">
@@ -68,7 +72,15 @@ function Recommendations() {
       {catalogo.estado === 'listo' && totalEspacios === 0 && (
         <p className="estado-recomendaciones" role="status">Aún no hay espacios registrados.</p>
       )}
-      {totalEspacios > 0 && (
+      {catalogo.estado === 'listo' && filtrando && (
+        <p className="resumen-filtros" role="status">
+          Mostrando {totalFiltrados} de {totalEspacios} espacios disponibles.
+        </p>
+      )}
+      {catalogo.estado === 'listo' && filtrando && totalEspacios > 0 && totalFiltrados === 0 && (
+        <p className="estado-recomendaciones">No hay espacios en las categorías seleccionadas.</p>
+      )}
+      {totalFiltrados > 0 && (
         <>
           <div className="cuadricula-espacios">
             {visibles.map(espacio => (
@@ -82,10 +94,10 @@ function Recommendations() {
           <Pagination
             paginaActual={paginaActual}
             totalPaginas={totalPaginas}
-            totalEspacios={totalEspacios}
+            totalEspacios={totalFiltrados}
             desde={inicio + 1}
             hasta={inicio + visibles.length}
-            onCambiarPagina={setPaginaActual}
+            onCambiarPagina={onCambiarPagina}
           />
         </>
       )}

@@ -26,6 +26,20 @@ body {
   min-height: 100svh;
 }
 
+.etiqueta-categoria-espacio {
+  display: inline-block;
+  align-self: start;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.5rem;
+  background-color: var(--purple-light);
+  color: var(--purple-dark);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duracion-interaccion: 0ms;

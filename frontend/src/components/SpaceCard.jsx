@@ -47,6 +47,7 @@ function SpaceCard({ espacio, urlImagenes }) {
 
       <div className="contenido-tarjeta-espacio">
         <h3>{espacio.name}</h3>
+        {espacio.category?.title && <span className="etiqueta-categoria-espacio">{espacio.category.title}</span>}
         <p className="ubicacion-tarjeta-espacio">{espacio.location}</p>
         <p className="descripcion-tarjeta-espacio">{espacio.description}</p>
         <div className="pie-tarjeta-espacio">

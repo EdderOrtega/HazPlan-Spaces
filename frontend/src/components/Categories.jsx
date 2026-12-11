@@ -1,33 +1,42 @@
+import CategoryImage from './CategoryImage.jsx'
+import { useCategorias } from './useCategorias.js'
 import './Categories.css'
 
-const categories = [
-  { name: 'Pádel', image: 'padel.jpg', alt: 'Cancha de pádel con paredes de vidrio' },
-  { name: 'Fútbol', image: 'futbol.jpg', alt: 'Cancha de fútbol vista desde arriba' },
-  { name: 'Tenis', image: 'tenis.jpg', alt: 'Cancha de tenis con red' },
-  { name: 'Quintas', image: 'quintas.jpg', alt: 'Jardín con alberca' },
-  { name: 'Salones', image: 'salones.jpg', alt: 'Salón para eventos con mesas decoradas' },
-  { name: 'Terrazas', image: 'terrazas.jpg', alt: 'Terraza al aire libre con zona para sentarse' },
-]
+function Categories({ seleccionadas, onSeleccionar, onLimpiar }) {
+  const { estado, categorias } = useCategorias()
 
-function Categories() {
   return (
     <section aria-labelledby="categories-title">
-      <h2 id="categories-title">Explora por categoría</h2>
-
-      <ul className="categories-grid">
-        {categories.map((category) => (
-          <li className="category-card" key={category.name}>
-            <img
-              src={`${import.meta.env.BASE_URL}images/categories/${category.image}`}
-              alt={category.alt}
-              width="960"
-              height="600"
-              loading="lazy"
-            />
-            <p>{category.name}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="encabezado-filtros-categoria">
+        <h2 id="categories-title">Explora por categoría</h2>
+        {seleccionadas.length > 0 && (
+          <button type="button" className="limpiar-categorias" onClick={onLimpiar}>Limpiar filtros</button>
+        )}
+      </div>
+      {estado === 'cargando' && <p className="estado-categorias" role="status">Cargando categorías…</p>}
+      {estado === 'error' && <p className="estado-categorias" role="alert">No pudimos cargar las categorías.</p>}
+      {estado === 'listo' && categorias.length === 0 && (
+        <p className="estado-categorias">Todavía no hay categorías disponibles.</p>
+      )}
+      {categorias.length > 0 && (
+        <ul className="categories-grid">
+          {categorias.map(categoria => {
+            const seleccionada = seleccionadas.includes(categoria.id)
+            return (
+              <li key={categoria.id}>
+                <button type="button" className="category-card" aria-pressed={seleccionada}
+                  onClick={() => onSeleccionar(categoria.id)}>
+                  <CategoryImage categoria={categoria} />
+                  <span className="titulo-tarjeta-categoria">
+                    {categoria.title}
+                    {seleccionada && <span className="marca-categoria" aria-hidden="true">✓</span>}
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
     </section>
   )
 }

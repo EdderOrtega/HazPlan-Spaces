@@ -21,6 +21,7 @@
 }
 
 .campo-espacio input,
+.campo-espacio select,
 .campo-espacio textarea {
   box-sizing: border-box;
   width: 100%;

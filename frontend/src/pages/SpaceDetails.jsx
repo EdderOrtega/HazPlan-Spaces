@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ImageGallery from '../components/ImageGallery.jsx'
+import SpaceFeatures from '../components/SpaceFeatures.jsx'
 import './SpaceDetails.css'
 
 const API_ESPACIOS = 'http://localhost:8080/api/spaces'
@@ -75,6 +76,7 @@ function SpaceDetails() {
         <div>
           <h1>{espacio?.name ?? 'Detalle del espacio'}</h1>
           {espacio && <p className="ubicacion-detalle">{espacio.location}</p>}
+          {espacio?.category?.title && <span className="etiqueta-categoria-espacio">{espacio.category.title}</span>}
         </div>
         <Link to="/" className="volver-detalle">Volver al inicio</Link>
       </header>
@@ -99,6 +101,7 @@ function SpaceDetails() {
               <strong>{formatoPrecio.format(espacio.price)}</strong>
             </div>
           </div>
+          <SpaceFeatures caracteristicas={espacio.features} />
         </>
       )}
     </main>
