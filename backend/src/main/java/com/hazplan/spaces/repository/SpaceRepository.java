@@ -27,6 +27,9 @@ public interface SpaceRepository extends JpaRepository<Space, Long> {
     @Query("select espacio from Space espacio where espacio.id = :id")
     Optional<Space> buscarParaModificar(@Param("id") Long id);
 
+    @Query("select espacio.id from Space espacio order by espacio.id")
+    List<Long> listarIds();
+
     boolean existsByName(String name);
 
     boolean existsByNameAndIdNot(String name, Long id);

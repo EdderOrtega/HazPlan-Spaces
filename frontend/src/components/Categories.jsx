@@ -1,9 +1,8 @@
 import CategoryImage from './CategoryImage.jsx'
-import { useCategorias } from './useCategorias.js'
 import './Categories.css'
 
-function Categories({ seleccionadas, onSeleccionar, onLimpiar }) {
-  const { estado, categorias } = useCategorias()
+function Categories({ listado, seleccionadas, onSeleccionar, onLimpiar }) {
+  const { estado, categorias } = listado
 
   return (
     <section aria-labelledby="categories-title">

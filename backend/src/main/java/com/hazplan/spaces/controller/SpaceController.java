@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.hazplan.spaces.model.Space;
 import com.hazplan.spaces.service.SpaceService;
+import com.hazplan.spaces.service.SpaceService.EspacioConReservasException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
@@ -98,6 +99,11 @@ public class SpaceController {
             return ResponseEntity.noContent().build();
         } catch (NoSuchElementException error) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensaje", error.getMessage()));
+        } catch (EspacioConReservasException error) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("mensaje", error.getMessage()));
+        } catch (DataIntegrityViolationException error) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("mensaje", "No se pudo eliminar el espacio porque tiene registros asociados."));
         }
     }
 

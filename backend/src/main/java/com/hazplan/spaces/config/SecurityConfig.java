@@ -48,6 +48,7 @@ public class SecurityConfig {
 
     private static final String[] CATALOGO_PUBLICO = {
         "/api/spaces", "/api/spaces/*", "/api/spaces/*/images", "/api/spaces/*/images/*",
+        "/api/spaces/*/availability",
         "/api/categories", "/api/categories/*", "/api/categories/*/image",
         "/api/features", "/api/features/*"
     };

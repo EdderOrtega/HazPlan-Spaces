@@ -1,0 +1,160 @@
+.disponibilidad-espacio {
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+  border-top: 1px solid #e8e0ee;
+}
+
+.disponibilidad-espacio h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+}
+
+.disponibilidad-espacio > p,
+.disponibilidad-resumen p {
+  color: #55515b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.disponibilidad-contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-top: 1.25rem;
+}
+
+.disponibilidad-espacio .calendario-rango {
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.disponibilidad-espacio .calendario-mes h3 { text-transform: none; }
+.disponibilidad-espacio .calendario-mes h3::first-letter { text-transform: uppercase; }
+.disponibilidad-espacio button { scroll-margin-top: calc(var(--header-height) + 1rem); }
+
+.disponibilidad-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #51495c;
+  font-size: 0.875rem;
+}
+
+.disponibilidad-leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.disponibilidad-leyenda span {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+}
+
+.disponibilidad-leyenda [data-estado='disponible'] {
+  border: 1px solid #bbaacf;
+}
+
+.disponibilidad-leyenda .leyenda-extremo { background: var(--purple-dark); }
+.disponibilidad-leyenda .leyenda-intermedio { background: var(--purple-light); }
+
+.disponibilidad-resumen {
+  display: grid;
+  gap: 0.875rem;
+  padding: 1.25rem;
+  border: 1px solid #e5d9f1;
+  border-radius: 0.875rem;
+  background: #fcfaff;
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.disponibilidad-resumen h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--purple-dark);
+}
+
+.disponibilidad-resumen dl,
+.disponibilidad-resumen dd { margin: 0; }
+
+.disponibilidad-resumen dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #e5d9f1;
+}
+
+.disponibilidad-resumen dd {
+  color: var(--purple-dark);
+  font-weight: 700;
+}
+
+.disponibilidad-resumen button {
+  border: 1px solid var(--purple);
+  border-radius: 0.625rem;
+  padding: 0.7rem 1rem;
+  color: var(--purple-dark);
+  background: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--duracion-interaccion), color var(--duracion-interaccion);
+}
+
+.disponibilidad-resumen button:enabled:hover { background: var(--purple-light); }
+
+.disponibilidad-resumen button:focus-visible {
+  outline: 2px solid var(--purple-dark);
+  outline-offset: 3px;
+}
+
+.disponibilidad-resumen button:disabled {
+  border-color: #d8d1e1;
+  color: #6c6475;
+  cursor: not-allowed;
+}
+
+.disponibilidad-resumen .disponibilidad-reservar:disabled {
+  background: #e8dff7;
+  color: #63517d;
+  border-color: transparent;
+}
+
+.disponibilidad-resumen .disponibilidad-proximamente {
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.disponibilidad-aviso p { color: #972343; }
+
+.disponibilidad-aviso button {
+  margin: 0.4rem auto 0;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+@media (max-width: 62rem) {
+  .disponibilidad-contenido { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 62rem) and (min-height: 36rem) {
+  .disponibilidad-espacio .calendario-navegacion {
+    position: sticky;
+    z-index: 1;
+    top: var(--header-height);
+    background: var(--white);
+    padding-block: 0.5rem;
+    border-bottom: 1px solid #eee8f6;
+  }
+
+  .disponibilidad-espacio .calendario-dia {
+    scroll-margin-top: calc(var(--header-height) + 6rem);
+  }
+}

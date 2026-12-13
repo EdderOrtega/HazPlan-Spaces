@@ -6,6 +6,7 @@ import com.hazplan.spaces.model.Space;
 import com.hazplan.spaces.model.SpaceImage;
 import com.hazplan.spaces.repository.CategoryRepository;
 import com.hazplan.spaces.repository.FeatureRepository;
+import com.hazplan.spaces.repository.ReservationRepository;
 import com.hazplan.spaces.repository.SpaceImageRepository;
 import com.hazplan.spaces.repository.SpaceRepository;
 import org.springframework.stereotype.Service;
@@ -26,15 +27,17 @@ public class SpaceService {
     private final SpaceImageService servicioImagenes;
     private final CategoryRepository categorias;
     private final FeatureRepository caracteristicas;
+    private final ReservationRepository reservas;
 
     public SpaceService(SpaceRepository repositorio, SpaceImageRepository repositorioImagenes,
                         SpaceImageService servicioImagenes, CategoryRepository categorias,
-                        FeatureRepository caracteristicas) {
+                        FeatureRepository caracteristicas, ReservationRepository reservas) {
         this.repositorio = repositorio;
         this.repositorioImagenes = repositorioImagenes;
         this.servicioImagenes = servicioImagenes;
         this.categorias = categorias;
         this.caracteristicas = caracteristicas;
+        this.reservas = reservas;
     }
 
     public List<Space> getAllSpaces() {
@@ -147,6 +150,9 @@ public class SpaceService {
     @Transactional
     public void deleteSpace(Long id) {
         Space espacio = buscarEspacioParaModificar(id);
+        if (reservas.existsBySpaceId(id)) {
+            throw new EspacioConReservasException();
+        }
 
         List<SpaceImage> imagenes = repositorioImagenes.findBySpaceId(id);
         List<String> rutas = imagenes.stream().map(SpaceImage::getImagePath).toList();
@@ -163,6 +169,12 @@ public class SpaceService {
                     rutas.forEach(ruta -> servicioImagenes.eliminarArchivoDeEspacio(id, ruta));
                 }
             });
+        }
+    }
+
+    public static class EspacioConReservasException extends RuntimeException {
+        public EspacioConReservasException() {
+            super("No se puede eliminar el espacio porque tiene reservas asociadas.");
         }
     }
 }

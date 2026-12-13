@@ -12,7 +12,7 @@ function Pagination({ paginaActual, totalPaginas, totalEspacios, desde, hasta, o
       </p>
 
       {totalPaginas > 1 && (
-        <nav className="controles-paginacion" aria-label="Paginación de espacios recomendados">
+        <nav className="controles-paginacion" aria-label="Paginación de espacios">
           <button type="button" disabled={primera} onClick={() => onCambiarPagina(1)}>
             Primera página
           </button>

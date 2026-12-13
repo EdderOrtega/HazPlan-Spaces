@@ -8,7 +8,7 @@ const formatoPrecio = new Intl.NumberFormat('es-MX', {
   currencyDisplay: 'code',
 })
 
-function SpaceCard({ espacio, urlImagenes }) {
+function SpaceCard({ espacio, urlImagenes, rango }) {
   const [foto, setFoto] = useState(null)
 
   useEffect(() => {
@@ -52,7 +52,8 @@ function SpaceCard({ espacio, urlImagenes }) {
         <p className="descripcion-tarjeta-espacio">{espacio.description}</p>
         <div className="pie-tarjeta-espacio">
           <strong>{formatoPrecio.format(espacio.price)}</strong>
-          <Link className="enlace-detalle-espacio" to={'/espacios/' + encodeURIComponent(espacio.id)}>
+          <Link className="enlace-detalle-espacio" to={'/espacios/' + encodeURIComponent(espacio.id)}
+            state={rango ? { rango } : null}>
             Ver detalles
           </Link>
         </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import ImageGallery from '../components/ImageGallery.jsx'
+import SpaceAvailability from '../components/SpaceAvailability.jsx'
 import SpaceFeatures from '../components/SpaceFeatures.jsx'
 import './SpaceDetails.css'
 
@@ -11,7 +12,13 @@ const formatoPrecio = new Intl.NumberFormat('es-MX', {
 
 function SpaceDetails() {
   const { id } = useParams()
+  const { key, state } = useLocation()
+  return <DetalleEspacio key={key} id={id} rangoInicial={state?.rango} />
+}
+
+function DetalleEspacio({ id, rangoInicial }) {
   const [detalle, setDetalle] = useState({ id: null, estado: 'cargando' })
+  const [rango, setRango] = useState(null)
 
   useEffect(() => {
     const controlador = new AbortController()
@@ -102,6 +109,8 @@ function SpaceDetails() {
             </div>
           </div>
           <SpaceFeatures caracteristicas={espacio.features} />
+          <SpaceAvailability espacioId={espacio.id} rangoInicial={rangoInicial}
+            rango={rango} onSeleccionar={setRango} />
         </>
       )}
     </main>
