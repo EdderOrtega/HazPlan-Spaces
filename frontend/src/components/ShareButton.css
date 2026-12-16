@@ -1,0 +1,24 @@
+.boton-compartir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--purple);
+  border-radius: 2rem;
+  background: var(--white);
+  color: var(--purple-dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--duracion-interaccion);
+}
+
+.boton-compartir:hover {
+  background: var(--purple-light);
+}
+
+.boton-compartir:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}

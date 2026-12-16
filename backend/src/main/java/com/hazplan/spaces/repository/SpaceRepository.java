@@ -5,6 +5,7 @@ import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -29,6 +30,10 @@ public interface SpaceRepository extends JpaRepository<Space, Long> {
 
     @Query("select espacio.id from Space espacio order by espacio.id")
     List<Long> listarIds();
+
+    @Modifying
+    @Query("update Space e set e.category = null where e.category.id = :categoriaId")
+    void desvincularCategoria(@Param("categoriaId") Long categoriaId);
 
     boolean existsByName(String name);
 

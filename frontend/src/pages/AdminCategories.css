@@ -32,6 +32,29 @@
   list-style: none;
 }
 
+.lista-categorias-admin .boton-eliminar-espacio {
+  margin-top: 1rem;
+}
+
+.confirmar-categoria h2 {
+  margin-top: 0;
+  color: var(--purple-dark);
+}
+
+.confirmar-categoria strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.confirmar-categoria [role="alert"] {
+  color: #b4232c;
+}
+
+.confirmar-categoria button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .lista-categorias-admin li {
   overflow: hidden;
   border: 1px solid var(--purple-light);

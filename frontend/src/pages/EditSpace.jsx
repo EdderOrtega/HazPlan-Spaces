@@ -177,6 +177,9 @@ function FormularioEdicion({ id }) {
   return (
     <>
       <h1 id="titulo-administracion">Editar espacio</h1>
+      {campos && !camposBloqueados && (
+        <Link to={URL_LISTADO + '/' + id + '/politicas'}>Administrar políticas</Link>
+      )}
       {errorCarga && <p className="estado-espacio" role="alert">{errorCarga}</p>}
       {!campos && !errorCarga && <p role="status">Cargando espacio…</p>}
       {!campos && errorCarga && <Link to={URL_LISTADO}>Regresar a la lista de espacios</Link>}

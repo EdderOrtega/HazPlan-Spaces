@@ -1,0 +1,106 @@
+.admin-politicas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-politicas :is(h2, h3, p) {
+  margin: 0;
+}
+
+.admin-politicas :is(a, h2, h3, [role="status"]) {
+  color: var(--purple-dark);
+}
+
+.admin-politicas :is(article, form) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+  padding: 1.25rem;
+  border: 1px solid var(--purple-light);
+  border-radius: 0.875rem;
+  box-shadow: 0 3px 14px rgb(91 33 182 / 6%);
+}
+
+.admin-politicas article p {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.acciones-politicas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.acciones-politicas span {
+  margin-right: auto;
+}
+
+.admin-politicas label {
+  font-weight: 700;
+}
+
+.admin-politicas :is(input, textarea) {
+  padding: 0.75rem;
+  border: 1px solid #bcb4c8;
+  border-radius: 0.625rem;
+  font: inherit;
+  resize: vertical;
+  min-width: 0;
+}
+
+.admin-politicas small {
+  text-align: right;
+  color: #625b6c;
+}
+
+.admin-politicas button {
+  justify-self: start;
+  padding: 0.75rem 1rem;
+  border-radius: 0.625rem;
+  border: none;
+  background: var(--purple);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--duracion-interaccion);
+}
+
+.admin-politicas button:enabled:hover {
+  background: var(--purple-dark);
+}
+
+.admin-politicas .secundario {
+  color: var(--purple-dark);
+  background: var(--purple-light);
+}
+
+.admin-politicas .secundario:enabled:hover {
+  background: #e5d0ff;
+}
+
+.admin-politicas [role="alert"] {
+  color: #b4232c;
+}
+
+.admin-politicas .eliminar {
+  background: #b4232c;
+}
+
+.admin-politicas .eliminar:enabled:hover {
+  background: #8f1821;
+}
+
+.admin-politicas button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.admin-politicas :focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}

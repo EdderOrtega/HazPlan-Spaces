@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import RatingStars from './RatingStars.jsx'
+import FavoriteButton from './FavoriteButton.jsx'
 import './SpaceCard.css'
 
 const formatoPrecio = new Intl.NumberFormat('es-MX', {
@@ -8,7 +10,7 @@ const formatoPrecio = new Intl.NumberFormat('es-MX', {
   currencyDisplay: 'code',
 })
 
-function SpaceCard({ espacio, urlImagenes, rango }) {
+function SpaceCard({ espacio, urlImagenes, rango, valoracion }) {
   const [foto, setFoto] = useState(null)
 
   useEffect(() => {
@@ -43,10 +45,22 @@ function SpaceCard({ espacio, urlImagenes, rango }) {
         ) : (
           <div className="foto-espacio foto-espacio-vacia">Sin fotografía</div>
         )}
+        <FavoriteButton espacio={espacio} />
       </div>
 
       <div className="contenido-tarjeta-espacio">
         <h3>{espacio.name}</h3>
+        {valoracion && (
+          <div className="valoracion-tarjeta">
+            {valoracion.totalReviews === 0 ? 'Sin valoraciones' : (
+              <>
+                <RatingStars valor={valoracion.averageRating} />
+                <strong>{valoracion.averageRating.toFixed(1)}</strong>
+                {valoracion.totalReviews === 1 ? '1 valoración' : valoracion.totalReviews + ' valoraciones'}
+              </>
+            )}
+          </div>
+        )}
         {espacio.category?.title && <span className="etiqueta-categoria-espacio">{espacio.category.title}</span>}
         <p className="ubicacion-tarjeta-espacio">{espacio.location}</p>
         <p className="descripcion-tarjeta-espacio">{espacio.description}</p>

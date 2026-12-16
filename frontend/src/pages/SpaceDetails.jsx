@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import ImageGallery from '../components/ImageGallery.jsx'
+import ShareButton from '../components/ShareButton.jsx'
+import FavoriteButton from '../components/FavoriteButton.jsx'
+import { useFavorites } from '../context/FavoritesContext.jsx'
 import SpaceAvailability from '../components/SpaceAvailability.jsx'
+import ReviewsSection from '../components/ReviewsSection.jsx'
+import SpacePolicies from '../components/SpacePolicies.jsx'
 import SpaceFeatures from '../components/SpaceFeatures.jsx'
 import './SpaceDetails.css'
 
@@ -17,6 +22,7 @@ function SpaceDetails() {
 }
 
 function DetalleEspacio({ id, rangoInicial }) {
+  const { descartar } = useFavorites()
   const [detalle, setDetalle] = useState({ id: null, estado: 'cargando' })
   const [rango, setRango] = useState(null)
 
@@ -40,6 +46,7 @@ function DetalleEspacio({ id, rangoInicial }) {
       try {
         const respuesta = await fetch(url, opciones)
         if (respuesta.status === 404) {
+          if (!opciones.signal.aborted) descartar(Number(id))
           mostrar({ estado: 'no-encontrado' })
           return
         }
@@ -72,7 +79,7 @@ function DetalleEspacio({ id, rangoInicial }) {
 
     cargarDetalle()
     return () => controlador.abort()
-  }, [id])
+  }, [id, descartar])
 
   const estado = detalle.id === id ? detalle.estado : 'cargando'
   const espacio = estado === 'listo' ? detalle.espacio : null
@@ -81,7 +88,12 @@ function DetalleEspacio({ id, rangoInicial }) {
     <main className="detalle-espacio">
       <header className="encabezado-detalle">
         <div>
-          <h1>{espacio?.name ?? 'Detalle del espacio'}</h1>
+          <div className="titulo-detalle">
+            <h1>{espacio?.name ?? 'Detalle del espacio'}</h1>
+            {espacio && <FavoriteButton espacio={espacio} />}
+            {espacio && <ShareButton espacio={espacio} foto={detalle.fotos?.[0]}
+              precio={formatoPrecio.format(espacio.price)} />}
+          </div>
           {espacio && <p className="ubicacion-detalle">{espacio.location}</p>}
           {espacio?.category?.title && <span className="etiqueta-categoria-espacio">{espacio.category.title}</span>}
         </div>
@@ -111,6 +123,8 @@ function DetalleEspacio({ id, rangoInicial }) {
           <SpaceFeatures caracteristicas={espacio.features} />
           <SpaceAvailability espacioId={espacio.id} rangoInicial={rangoInicial}
             rango={rango} onSeleccionar={setRango} />
+          <SpacePolicies key={espacio.id} espacioId={espacio.id} />
+          <ReviewsSection key={'valoraciones-' + espacio.id} espacioId={espacio.id} />
         </>
       )}
     </main>

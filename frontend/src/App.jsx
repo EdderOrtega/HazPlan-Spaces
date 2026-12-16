@@ -1,4 +1,4 @@
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import AdminRoute from './components/AdminRoute.jsx'
 import Header from './components/Header.jsx'
 import PieDePagina from './components/Footer.jsx'
@@ -8,7 +8,9 @@ import Admin from './pages/Admin.jsx'
 import AdminCategories from './pages/AdminCategories.jsx'
 import AdminFeatures from './pages/AdminFeatures.jsx'
 import AdminUsers from './pages/AdminUsers.jsx'
+import AdminSpacePolicies from './pages/AdminSpacePolicies.jsx'
 import EditSpace from './pages/EditSpace.jsx'
+import Favorites from './pages/Favorites.jsx'
 import Home from './pages/Home.jsx'
 import ListSpaces from './pages/ListSpaces.jsx'
 import Login from './pages/Login.jsx'
@@ -18,7 +20,11 @@ import { useAuth } from './context/AuthContext.jsx'
 
 function SoloVisitantes() {
   const { autenticado, cargando } = useAuth()
-  if (autenticado) return <Navigate to="/" replace />
+  const { pathname, state } = useLocation()
+  const origen = state?.origen
+  const regreso = pathname === '/login' && typeof origen === 'string'
+    && (origen === '/favoritos' || /^\/espacios\/[1-9]\d*$/.test(origen)) ? origen : '/'
+  if (autenticado) return <Navigate to={regreso} replace />
   if (cargando) {
     return <main className="pagina-registro"><p className="estado-login" role="status">Comprobando sesión…</p></main>
   }
@@ -36,11 +42,13 @@ function App() {
           <Route path="/registro" element={<Register />} />
         </Route>
         <Route path="/espacios/:id" element={<SpaceDetails />} />
+        <Route path="/favoritos" element={<Favorites />} />
         <Route element={<AdminRoute />}>
           <Route path="/administración" element={<Admin />} />
           <Route path="/administracion" element={<Admin />} />
           <Route path="/administracion/agregar" element={<Admin><AddSpace /></Admin>} />
           <Route path="/administracion/espacios" element={<Admin><ListSpaces /></Admin>} />
+          <Route path="/administracion/espacios/:id/politicas" element={<Admin><AdminSpacePolicies /></Admin>} />
           <Route path="/administracion/espacios/:id/editar" element={<Admin><EditSpace /></Admin>} />
           <Route path="/administracion/usuarios" element={<Admin><AdminUsers /></Admin>} />
           <Route path="/administracion/categorias" element={<Admin><AdminCategories /></Admin>} />

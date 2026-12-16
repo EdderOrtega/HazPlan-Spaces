@@ -1,0 +1,61 @@
+.politicas-uso {
+  width: 100%;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.politicas-uso h2 {
+  margin: 0 0 1.5rem;
+  text-decoration: underline var(--purple) 3px;
+  text-underline-offset: 0.35em;
+}
+
+.politicas-uso > p {
+  color: #625b6c;
+}
+
+.columnas-politicas {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.columnas-politicas article {
+  padding: 1.25rem;
+  border: 1px solid var(--purple-light);
+  border-radius: 1rem;
+  box-shadow: 0 3px 14px rgb(91 33 182 / 6%);
+  overflow-wrap: anywhere;
+}
+
+.columnas-politicas h3 {
+  color: var(--purple-dark);
+  margin: 0 0 0.75rem;
+}
+
+.columnas-politicas p {
+  margin: 0;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.politicas-uso button {
+  color: var(--purple);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  transition: color var(--duracion-interaccion);
+}
+
+.politicas-uso button:hover {
+  color: var(--purple-dark);
+}
+
+@media (max-width: 1023px) {
+  .columnas-politicas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) {
+  .columnas-politicas { grid-template-columns: minmax(0, 1fr); }
+}

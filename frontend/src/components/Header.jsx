@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
+import { useFavorites } from '../context/FavoritesContext.jsx'
+import { IconoCorazon } from './FavoriteButton.jsx'
 import './Header.css'
 
 function inicial(nombre) {
@@ -8,8 +10,9 @@ function inicial(nombre) {
 }
 
 function Header() {
-  const { usuario, cargando, esAdministrador, cerrarSesion } = useAuth()
-  const { key } = useLocation()
+  const { usuario, cargando, esAdministrador, cerrarSesion, expirada } = useAuth()
+  const { cantidad, errorConsulta, actualizar, aviso, cerrarAviso } = useFavorites()
+  const { key, pathname } = useLocation()
   const navegar = useNavigate()
   const [menuAbierto, setMenuAbierto] = useState(false)
   const [cerrando, setCerrando] = useState(false)
@@ -90,6 +93,11 @@ function Header() {
                 <span>{usuario.email}</span>
                 {esAdministrador && <span className="rol-cuenta-header">Administrador</span>}
               </div>
+              <Link className="enlace-favoritos" to="/favoritos" onClick={() => setMenuAbierto(false)}>
+                <IconoCorazon />
+                Mis favoritos
+                {cantidad != null && <span>{cantidad}</span>}
+              </Link>
               {esAdministrador && (
                 <Link to="/administracion" onClick={() => setMenuAbierto(false)}>Administración</Link>
               )}
@@ -110,6 +118,20 @@ function Header() {
           </div>
         ))}
         {avisoCierre && !usuario && <p className="aviso-cierre-header" role="status">{avisoCierre}</p>}
+        {expirada && (
+          <p className="aviso-cuenta" role="alert">
+            Tu sesión caducó.
+            {pathname === '/login' ? ' Vuelve a iniciar sesión.' :
+              <Link to="/login" state={{ origen: pathname }}>Inicia sesión de nuevo</Link>}
+          </p>
+        )}
+        {usuario && (aviso || (errorConsulta && pathname !== '/favoritos')) && (
+          <div className="aviso-cuenta" role="alert">
+            {aviso || errorConsulta}
+            {aviso ? <button type="button" onClick={cerrarAviso}>Cerrar</button>
+              : <button type="button" onClick={actualizar}>Reintentar</button>}
+          </div>
+        )}
       </div>
     </header>
   )

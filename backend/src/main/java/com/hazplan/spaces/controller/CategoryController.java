@@ -3,6 +3,9 @@ package com.hazplan.spaces.controller;
 import com.hazplan.spaces.model.Category;
 import com.hazplan.spaces.service.CategoryService;
 import org.springframework.core.io.Resource;
+import org.springframework.dao.ConcurrencyFailureException;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -54,6 +57,19 @@ public class CategoryController {
             return ResponseEntity.badRequest().body(Map.of("mensaje", error.getMessage()));
         } catch (UncheckedIOException error) {
             return ResponseEntity.internalServerError().body(Map.of("mensaje", "No se pudo guardar la imagen de la categoría."));
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> eliminarCategoria(@PathVariable Long id) {
+        try {
+            servicio.eliminarCategoria(id);
+            return ResponseEntity.noContent().build();
+        } catch (NoSuchElementException error) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensaje", error.getMessage()));
+        } catch (DataIntegrityViolationException | ConcurrencyFailureException error) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("mensaje", "No se pudo eliminar la categoría por un conflicto de datos. Actualiza la lista e inténtalo de nuevo."));
         }
     }
 

@@ -5,10 +5,12 @@ import com.hazplan.spaces.model.Feature;
 import com.hazplan.spaces.model.Space;
 import com.hazplan.spaces.model.SpaceImage;
 import com.hazplan.spaces.repository.CategoryRepository;
+import com.hazplan.spaces.repository.FavoriteRepository;
 import com.hazplan.spaces.repository.FeatureRepository;
 import com.hazplan.spaces.repository.ReservationRepository;
 import com.hazplan.spaces.repository.SpaceImageRepository;
 import com.hazplan.spaces.repository.SpaceRepository;
+import com.hazplan.spaces.repository.SpacePolicyRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -28,16 +30,21 @@ public class SpaceService {
     private final CategoryRepository categorias;
     private final FeatureRepository caracteristicas;
     private final ReservationRepository reservas;
+    private final FavoriteRepository favoritos;
+    private final SpacePolicyRepository politicas;
 
     public SpaceService(SpaceRepository repositorio, SpaceImageRepository repositorioImagenes,
                         SpaceImageService servicioImagenes, CategoryRepository categorias,
-                        FeatureRepository caracteristicas, ReservationRepository reservas) {
+                        FeatureRepository caracteristicas, ReservationRepository reservas,
+                        FavoriteRepository favoritos, SpacePolicyRepository politicas) {
         this.repositorio = repositorio;
         this.repositorioImagenes = repositorioImagenes;
         this.servicioImagenes = servicioImagenes;
         this.categorias = categorias;
         this.caracteristicas = caracteristicas;
         this.reservas = reservas;
+        this.favoritos = favoritos;
+        this.politicas = politicas;
     }
 
     public List<Space> getAllSpaces() {
@@ -154,6 +161,8 @@ public class SpaceService {
             throw new EspacioConReservasException();
         }
 
+        politicas.eliminarPorEspacio(id);
+        favoritos.eliminarPorEspacio(id);
         List<SpaceImage> imagenes = repositorioImagenes.findBySpaceId(id);
         List<String> rutas = imagenes.stream().map(SpaceImage::getImagePath).toList();
         if (!imagenes.isEmpty()) {

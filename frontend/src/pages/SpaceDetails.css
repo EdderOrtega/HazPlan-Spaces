@@ -17,6 +17,13 @@
   margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
+.titulo-detalle {
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
 .encabezado-detalle h1 {
   margin: 0;
   color: var(--purple-dark);

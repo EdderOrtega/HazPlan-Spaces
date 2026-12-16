@@ -16,10 +16,10 @@ export function AuthProvider({ children }) {
   const [sesion, setSesion] = useState({ usuario: null, cargando: true, error: null })
   const consulta = useRef(null)
 
-  const actualizarUsuario = useCallback(usuario => {
+  const actualizarUsuario = useCallback((usuario, expirada = false) => {
     consulta.current?.controlador.abort()
     consulta.current = null
-    setSesion({ usuario, cargando: false, error: null })
+    setSesion({ usuario, cargando: false, error: null, expirada })
   }, [])
 
   const verificarSesion = useCallback(() => {
@@ -46,7 +46,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     verificarSesion()
-    const dejarDeEscuchar = escucharSesionExpirada(() => actualizarUsuario(null))
+    const dejarDeEscuchar = escucharSesionExpirada(() => actualizarUsuario(null, true))
     return () => {
       dejarDeEscuchar()
       consulta.current?.controlador.abort()

@@ -11,7 +11,14 @@
 }
 
 .marco-foto-espacio {
+  position: relative;
   overflow: hidden;
+}
+
+.marco-foto-espacio .boton-favorito {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
 }
 
 .foto-espacio {
@@ -44,6 +51,15 @@
   color: var(--purple-dark);
   font-size: 1.25rem;
   line-height: 1.2;
+}
+
+.valoracion-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: #575163;
 }
 
 .ubicacion-tarjeta-espacio,

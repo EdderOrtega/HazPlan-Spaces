@@ -22,5 +22,12 @@ export function useCategorias() {
     return () => controlador.abort()
   }, [])
 
-  return listado
+  function retirarCategoria(id) {
+    setListado(actual => ({
+      ...actual,
+      categorias: actual.categorias.filter(categoria => categoria.id !== id),
+    }))
+  }
+
+  return { ...listado, retirarCategoria }
 }

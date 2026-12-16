@@ -143,7 +143,7 @@ function AddSpace() {
       setFotografias([])
       setErroresFotos([])
       setIdEspacio(null)
-      setResultado({ tipo: 'exito', mensaje: 'El espacio y todas las fotografías seleccionadas se guardaron correctamente.' })
+      setResultado({ tipo: 'exito', id, mensaje: 'El espacio y todas las fotografías seleccionadas se guardaron correctamente.' })
     } catch (error) {
       setResultado({ tipo: 'error', mensaje: error.message })
     } finally {
@@ -224,7 +224,10 @@ function AddSpace() {
         )}
         {resultado && (
           <div className="estado-espacio" role={resultado.tipo === 'exito' ? 'status' : 'alert'}>
-            {resultado.mensaje}
+            {resultado.mensaje}{' '}
+            {resultado.tipo === 'exito' && (
+              <Link to={'/administracion/espacios/' + resultado.id + '/politicas'}>Administrar políticas</Link>
+            )}
             {resultado.detalles && (
               <ul className="errores-fotografias">
                 {resultado.detalles.map((detalle, indice) => <li key={indice}>{detalle}</li>)}

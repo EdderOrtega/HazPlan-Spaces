@@ -2,6 +2,7 @@ package com.hazplan.spaces.service;
 
 import com.hazplan.spaces.model.Category;
 import com.hazplan.spaces.repository.CategoryRepository;
+import com.hazplan.spaces.repository.SpaceRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.FileSystemResource;
@@ -9,6 +10,9 @@ import org.springframework.core.io.Resource;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -42,7 +46,10 @@ public class CategoryService {
 
     private final CategoryRepository repositorio;
 
-    public CategoryService(CategoryRepository repositorio) {
+    private final SpaceRepository espacios;
+
+    public CategoryService(CategoryRepository repositorio, SpaceRepository espacios) {
+        this.espacios = espacios;
         this.repositorio = repositorio;
     }
 
@@ -109,7 +116,30 @@ public class CategoryService {
     }
 
     public Optional<Resource> obtenerImagen(Long id) {
-        String ruta = obtenerCategoria(id).getImagePath();
+        return rutaSegura(obtenerCategoria(id).getImagePath()).map(FileSystemResource::new);
+    }
+
+    @Transactional
+    public void eliminarCategoria(Long id) {
+        Category categoria = repositorio.buscarParaEliminar(id)
+                .orElseThrow(() -> new NoSuchElementException("La categoría no existe."));
+        String ruta = categoria.getImagePath();
+        espacios.desvincularCategoria(id);
+        repositorio.delete(categoria);
+        repositorio.flush();
+
+        if (ruta != null && !repositorio.existsByImagePath(ruta)) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    rutaSegura(ruta).ifPresentOrElse(CategoryService.this::eliminarArchivoSinCategoria,
+                            () -> LOGGER.warn("Imagen ausente o ruta no válida para la categoría {}", id));
+                }
+            });
+        }
+    }
+
+    private Optional<Path> rutaSegura(String ruta) {
         if (ruta == null) {
             return Optional.empty();
         }
@@ -132,7 +162,7 @@ public class CategoryService {
             if (!directorioReal.equals(archivoReal.getParent())) {
                 return Optional.empty();
             }
-            return Optional.of(new FileSystemResource(archivoReal));
+            return Optional.of(archivoReal);
         } catch (IOException | SecurityException error) {
             return Optional.empty();
         }

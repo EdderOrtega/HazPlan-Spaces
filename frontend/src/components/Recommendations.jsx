@@ -1,13 +1,36 @@
+import { useEffect, useState } from 'react'
 import Pagination from './Pagination.jsx'
 import SpaceCard from './SpaceCard.jsx'
 import { formatearRango } from './fechasBusqueda.js'
-import { ORIGEN_API } from '../services/api.js'
+import { enviarPeticion, ORIGEN_API } from '../services/api.js'
 import './Recommendations.css'
 
 const ESPACIOS_POR_PAGINA = 10
 
 function Recommendations({ catalogo, filtrados, busqueda, activa, disponibilidad, categoriasActivas,
   paginaActual, onCambiarPagina, onLimpiarBusqueda, onLimpiarFiltros, onReintentar }) {
+  const [resumen, setResumen] = useState(null)
+  const [errorResumen, setErrorResumen] = useState(false)
+
+  useEffect(() => {
+    if (catalogo.estado !== 'listo' || !catalogo.espacios.length) return
+    const controlador = new AbortController()
+    const { signal } = controlador
+
+    async function cargarResumen() {
+      try {
+        const respuesta = await enviarPeticion('/api/spaces/reviews/summary', { signal, cache: 'no-store' })
+        const datos = await respuesta.json()
+        if (!signal.aborted) setResumen(new Map(datos.map(item => [item.spaceId, item])))
+      } catch {
+        if (!signal.aborted) setErrorResumen(true)
+      }
+    }
+
+    cargarResumen()
+    return () => controlador.abort()
+  }, [catalogo])
+
   const totalEspacios = catalogo.espacios.length
   const filtrando = categoriasActivas.length > 0
   const cargando = catalogo.estado === 'cargando' || disponibilidad.estado === 'cargando'
@@ -63,11 +86,13 @@ function Recommendations({ catalogo, filtrados, busqueda, activa, disponibilidad
       )}
       {conResultados && visibles.length > 0 && (
         <>
+          {errorResumen && <p role="status">No se pudieron cargar las valoraciones del catálogo.</p>}
           <div className="cuadricula-espacios">
             {visibles.map(espacio => (
               <SpaceCard
                 key={espacio.id}
                 espacio={espacio}
+                valoracion={resumen?.get(espacio.id)}
                 rango={busqueda.rango}
                 urlImagenes={ORIGEN_API + '/api/spaces/' + encodeURIComponent(espacio.id) + '/images'}
               />

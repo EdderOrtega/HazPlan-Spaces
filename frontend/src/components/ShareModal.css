@@ -1,0 +1,197 @@
+.modal-compartir {
+  width: min(38rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 50px rgb(34 12 68 / 24%);
+  color: var(--text);
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+
+.modal-compartir::backdrop {
+  background: rgb(25 15 40 / 56%);
+}
+
+.contenido-compartir {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+.modal-compartir :is(h2, h3, p) {
+  margin: 0;
+}
+
+.modal-compartir :is(h2, strong, a) {
+  color: var(--purple-dark);
+}
+
+.modal-compartir :is(p, small) {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #575163;
+}
+
+.cabecera-compartir,
+.enlace-compartir,
+.acciones-compartir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.vista-compartir {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: #faf7ff;
+  align-items: center;
+}
+
+.vista-compartir :is(img, .marcador-galeria) {
+  width: 100%;
+  height: 7.5rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  font-size: 0.825rem;
+  padding: 0;
+}
+
+.vista-compartir .resumen-compartir {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0.25rem 0;
+}
+
+.modal-compartir label {
+  font-weight: 700;
+}
+
+.modal-compartir :is(input, textarea) {
+  font: inherit;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #c9c1d5;
+  padding: 0.65rem;
+  border-radius: 0.625rem;
+  line-height: 1.35;
+  resize: vertical;
+}
+
+.modal-compartir textarea,
+.enlace-compartir {
+  margin-top: 0.4rem;
+}
+
+.modal-compartir button {
+  background: white;
+  color: var(--purple-dark);
+  border: 1px solid #d7c7ef;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color var(--duracion-interaccion), border-color var(--duracion-interaccion);
+}
+
+.modal-compartir button:enabled:hover,
+.plataformas button[aria-pressed="true"] {
+  background: var(--purple-light);
+  border-color: var(--purple);
+}
+
+.modal-compartir :focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.modal-compartir button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.cabecera-compartir button {
+  font-size: 1.5rem;
+  line-height: 1;
+  border-radius: 50%;
+  width: 44px;
+}
+
+.plataformas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.plataformas button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 0.125rem;
+  color: var(--text);
+  font-size: 0.8125rem;
+}
+
+.plataformas button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--purple);
+}
+
+.enlace-compartir button {
+  flex: none;
+}
+
+.modal-compartir .copiar-texto {
+  min-height: auto;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.acciones-compartir button {
+  flex: 1;
+}
+
+.modal-compartir .confirmar-compartir {
+  background: var(--purple);
+  color: white;
+  border-color: var(--purple);
+}
+
+.modal-compartir .confirmar-compartir:enabled:hover {
+  background: var(--purple-dark);
+}
+
+@media (max-width: 550px) {
+  .plataformas {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .plataformas button {
+    grid-column: span 2;
+  }
+
+  .plataformas button:nth-last-child(-n+2) {
+    grid-column: span 3;
+  }
+
+  .acciones-compartir {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { enviarPeticion } from '../services/api.js'
+import { useFavorites } from '../context/FavoritesContext.jsx'
 import './ListSpaces.css'
 
 const API_ESPACIOS = '/api/spaces'
 const ERROR_LISTADO = 'No se pudieron cargar los espacios. Comprueba tu conexión e inténtalo de nuevo.'
 
 function ListSpaces() {
+  const { descartar } = useFavorites()
   const [listado, setListado] = useState({ estado: 'cargando', espacios: [] })
   const [seleccionado, setSeleccionado] = useState(null)
   const [eliminando, setEliminando] = useState(null)
@@ -48,6 +50,7 @@ function ListSpaces() {
 
     try {
       await enviarPeticion(API_ESPACIOS + '/' + encodeURIComponent(id), { method: 'DELETE' }, 'No se pudo eliminar el espacio.')
+      descartar(id)
 
       setListado(anterior => ({
         ...anterior,
@@ -88,6 +91,8 @@ function ListSpaces() {
                   <td>{espacio.category?.title ?? 'Sin categoría'}</td>
                   <td>
                     <div className="acciones-listado-espacios">
+                      <Link className="boton-editar-espacio" to={'/administracion/espacios/' + espacio.id + '/politicas'}
+                        aria-label={'Políticas de ' + espacio.name}>Políticas</Link>
                       <Link className="boton-editar-espacio"
                         to={'/administracion/espacios/' + encodeURIComponent(espacio.id) + '/editar'}
                         aria-label={'Editar espacio: ' + espacio.name}>
@@ -111,7 +116,7 @@ function ListSpaces() {
         aria-labelledby="titulo-confirmar-eliminacion" aria-describedby="aviso-eliminar-espacio"
         onClose={() => setSeleccionado(null)}>
         <h2 id="titulo-confirmar-eliminacion">Eliminar espacio</h2>
-        <p id="aviso-eliminar-espacio">¿Quieres eliminar «{seleccionado?.name}»? También se eliminarán sus fotografías.</p>
+        <p id="aviso-eliminar-espacio">¿Quieres eliminar «{seleccionado?.name}»? También se eliminarán sus fotografías y políticas.</p>
         <div className="acciones-eliminar-espacio">
           <button type="button" className="boton-cancelar-eliminacion" autoFocus onClick={() => confirmacion.current.close()}>
             Cancelar

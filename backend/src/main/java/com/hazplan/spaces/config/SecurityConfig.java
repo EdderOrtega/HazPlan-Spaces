@@ -48,7 +48,7 @@ public class SecurityConfig {
 
     private static final String[] CATALOGO_PUBLICO = {
         "/api/spaces", "/api/spaces/*", "/api/spaces/*/images", "/api/spaces/*/images/*",
-        "/api/spaces/*/availability",
+        "/api/spaces/*/availability", "/api/spaces/*/policies",
         "/api/categories", "/api/categories/*", "/api/categories/*/image",
         "/api/features", "/api/features/*"
     };
@@ -69,10 +69,14 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/auth/csrf").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
+                        .requestMatchers("/api/favorites", "/api/favorites/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/spaces/*/reviews/eligibility").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/spaces/*/reviews").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/spaces/*/reviews", "/api/spaces/reviews/summary").permitAll()
                         .requestMatchers(HttpMethod.GET, CATALOGO_PUBLICO).permitAll()
                         .requestMatchers(HttpMethod.HEAD, CATALOGO_PUBLICO).permitAll()
                         .requestMatchers("/api/spaces", "/api/spaces/**", "/api/users", "/api/users/**",
-                                "/api/categories", "/api/features", "/api/features/*")
+                                "/api/categories", "/api/categories/*", "/api/features", "/api/features/*")
                         .access((autenticacion, solicitud) -> {
                             var identidad = autenticacion.get();
                             return new AuthorizationDecision(identidad != null && identidad.isAuthenticated()
@@ -97,7 +101,10 @@ public class SecurityConfig {
                                        HttpStatus estado, String mensaje) throws IOException {
         respuesta.setStatus(estado.value());
         String ruta = solicitud.getServletPath();
-        if (ruta.equals("/api/features") || ruta.startsWith("/api/features/")) {
+        if (ruta.startsWith("/api/categories/")
+                || ruta.startsWith("/api/spaces/") && ruta.contains("/reviews")
+                || ruta.equals("/api/features") || ruta.startsWith("/api/features/")
+                || ruta.equals("/api/favorites") || ruta.startsWith("/api/favorites/")) {
             respuesta.setContentType(MediaType.APPLICATION_JSON_VALUE);
             respuesta.setCharacterEncoding(StandardCharsets.UTF_8.name());
             respuesta.getWriter().write("{\"mensaje\":\"" + mensaje + "\"}");

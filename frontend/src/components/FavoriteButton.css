@@ -1,0 +1,81 @@
+.boton-favorito {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.875rem;
+  height: 2.875rem;
+  padding: 0;
+  border: 1px solid #eee8f6;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--purple-dark);
+  box-shadow: 0 2px 10px rgb(32 17 55 / 16%);
+  cursor: pointer;
+  transition: color var(--duracion-interaccion), box-shadow var(--duracion-interaccion);
+}
+
+.boton-favorito[aria-pressed='true'] { color: #DC2626; }
+.boton-favorito:disabled { color: #766b82; cursor: not-allowed; }
+.boton-favorito[aria-busy='true'] { cursor: progress; }
+
+.boton-favorito:enabled:hover {
+  color: #DC2626;
+  box-shadow: 0 3px 12px rgb(32 17 55 / 24%);
+}
+
+.boton-favorito:focus-visible,
+.dialogo-favorito :is(a, button):focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.dialogo-favorito {
+  box-sizing: border-box;
+  width: min(26rem, calc(100% - 2rem));
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 0;
+  border-radius: 1rem;
+  color: var(--text);
+  box-shadow: var(--sombra-tarjeta-elevada);
+  overflow-wrap: anywhere;
+}
+
+.dialogo-favorito::backdrop { background: rgb(27 13 48 / 48%); }
+
+.dialogo-favorito h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  color: var(--purple-dark);
+}
+
+.dialogo-favorito p { margin: 0.875rem 0 1.375rem; line-height: 1.55; }
+
+.dialogo-favorito div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.dialogo-favorito :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--purple);
+  border-radius: 0.625rem;
+  background: var(--white);
+  color: var(--purple-dark);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duracion-interaccion);
+}
+
+.dialogo-favorito a { color: var(--white); background: var(--purple); }
+.dialogo-favorito a:hover { background: var(--purple-dark); }
+.dialogo-favorito button:hover { background: var(--purple-light); }
