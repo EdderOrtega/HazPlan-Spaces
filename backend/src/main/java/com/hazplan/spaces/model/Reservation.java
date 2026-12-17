@@ -11,6 +11,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -43,6 +44,13 @@ public class Reservation {
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
+    // Los registros anteriores al guardado de tarifas conservan ambos precios en null.
+    @Column(name = "daily_price", precision = 10, scale = 2, updatable = false)
+    private BigDecimal dailyPrice;
+
+    @Column(name = "total_price", precision = 13, scale = 2, updatable = false)
+    private BigDecimal totalPrice;
+
     public Reservation() {
     }
 
@@ -52,6 +60,21 @@ public class Reservation {
         this.startDate = startDate;
         this.endDate = endDate;
         this.createdAt = createdAt;
+    }
+
+    public Reservation(User user, Space space, LocalDate startDate, LocalDate endDate, LocalDateTime createdAt,
+                       BigDecimal dailyPrice, BigDecimal totalPrice) {
+        this(user, space, startDate, endDate, createdAt);
+        this.dailyPrice = dailyPrice;
+        this.totalPrice = totalPrice;
+    }
+
+    public BigDecimal getDailyPrice() {
+        return dailyPrice;
+    }
+
+    public BigDecimal getTotalPrice() {
+        return totalPrice;
     }
 
     public Long getId() {

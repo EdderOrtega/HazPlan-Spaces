@@ -70,6 +70,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
                         .requestMatchers("/api/favorites", "/api/favorites/**").authenticated()
+                        .requestMatchers("/api/reservations", "/api/reservations/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/spaces/*/reviews/eligibility").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/spaces/*/reviews").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/spaces/*/reviews", "/api/spaces/reviews/summary").permitAll()
@@ -101,7 +102,8 @@ public class SecurityConfig {
                                        HttpStatus estado, String mensaje) throws IOException {
         respuesta.setStatus(estado.value());
         String ruta = solicitud.getServletPath();
-        if (ruta.startsWith("/api/categories/")
+        if (ruta.equals("/api/reservations") || ruta.startsWith("/api/reservations/")
+                || ruta.startsWith("/api/categories/")
                 || ruta.startsWith("/api/spaces/") && ruta.contains("/reviews")
                 || ruta.equals("/api/features") || ruta.startsWith("/api/features/")
                 || ruta.equals("/api/favorites") || ruta.startsWith("/api/favorites/")) {

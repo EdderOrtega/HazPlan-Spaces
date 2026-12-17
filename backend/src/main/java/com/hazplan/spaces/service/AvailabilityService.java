@@ -18,7 +18,7 @@ import java.util.Set;
 public class AvailabilityService {
 
     private static final int MAXIMO_DIAS = 366;
-    private static final ZoneId ZONA_MONTERREY = ZoneId.of("America/Monterrey");
+    static final ZoneId ZONA_MONTERREY = ZoneId.of("America/Monterrey");
 
     private final ReservationRepository reservas;
     private final SpaceRepository espacios;
@@ -44,10 +44,7 @@ public class AvailabilityService {
 
     @Transactional(readOnly = true)
     public List<Long> consultarIdsDisponibles(LocalDate inicio, LocalDate fin) {
-        validarRango(inicio, fin);
-        if (inicio.isBefore(hoyEnMonterrey())) {
-            throw new IllegalArgumentException("La fecha inicial no puede ser anterior al día de hoy en Monterrey.");
-        }
+        validarPeriodoReservable(inicio, fin);
 
         Set<Long> ocupados = new HashSet<>(reservas.buscarIdsDeEspaciosOcupados(inicio, fin));
         return espacios.listarIds().stream().filter(id -> !ocupados.contains(id)).toList();
@@ -57,15 +54,25 @@ public class AvailabilityService {
         return LocalDate.now(ZONA_MONTERREY);
     }
 
-    private void validarRango(LocalDate inicio, LocalDate fin) {
+    long validarPeriodoReservable(LocalDate inicio, LocalDate fin) {
+        long dias = validarRango(inicio, fin);
+        if (inicio.isBefore(hoyEnMonterrey())) {
+            throw new IllegalArgumentException("La fecha inicial no puede ser anterior al día de hoy en Monterrey.");
+        }
+        return dias;
+    }
+
+    private long validarRango(LocalDate inicio, LocalDate fin) {
         if (inicio == null || fin == null) {
             throw new IllegalArgumentException("La fecha inicial y la fecha final son obligatorias.");
         }
         if (inicio.isAfter(fin)) {
             throw new IllegalArgumentException("La fecha inicial debe ser anterior o igual a la fecha final.");
         }
-        if (ChronoUnit.DAYS.between(inicio, fin) >= MAXIMO_DIAS) {
+        long dias = ChronoUnit.DAYS.between(inicio, fin) + 1;
+        if (dias > MAXIMO_DIAS) {
             throw new IllegalArgumentException("El periodo no puede superar 366 días naturales, incluidos ambos extremos.");
         }
+        return dias;
     }
 }
