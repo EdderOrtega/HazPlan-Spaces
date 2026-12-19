@@ -126,7 +126,16 @@
   border-color: transparent;
 }
 
-.disponibilidad-resumen .disponibilidad-proximamente {
+.disponibilidad-resumen .disponibilidad-reservar:enabled {
+  background: var(--purple);
+  color: var(--white);
+}
+
+.disponibilidad-resumen .disponibilidad-reservar:enabled:hover {
+  background: var(--purple-dark);
+}
+
+.disponibilidad-resumen .disponibilidad-estimacion {
   font-size: 0.875rem;
   text-align: center;
 }

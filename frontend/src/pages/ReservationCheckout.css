@@ -1,0 +1,196 @@
+.pagina-reservacion,
+.pagina-reservacion * {
+  box-sizing: border-box;
+}
+
+.pagina-reservacion {
+  flex-grow: 1;
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: calc(var(--header-height) + 2rem) var(--content-padding) 3rem;
+  overflow-wrap: anywhere;
+}
+
+.pagina-reservacion h1 {
+  color: var(--purple-dark);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 0 0 1.5rem;
+}
+
+.columnas-reserva,
+.columnas-reserva > div {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .columnas-reserva {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+.bloque-reserva,
+.espacio-reserva {
+  background: var(--white);
+  border: 1px solid var(--purple-light);
+  border-radius: 1rem;
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.espacio-reserva {
+  overflow: hidden;
+}
+
+.bloque-reserva {
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.columnas-reserva h2 {
+  color: var(--purple-dark);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.identidad-reserva {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.identidad-reserva label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  min-width: 0;
+}
+
+.identidad-reserva label:last-child {
+  grid-column: 1 / -1;
+}
+
+.identidad-reserva input {
+  margin-top: 0.45rem;
+  width: 100%;
+  padding: 0.75rem;
+  background: #faf8fd;
+  border: 1px solid #e6e1ec;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.columnas-reserva dl {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+}
+
+.columnas-reserva dl > div,
+.acciones-reserva {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.columnas-reserva dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+.total-reserva {
+  border-top: 1px solid var(--purple-light);
+  padding-top: 1rem;
+  color: var(--purple-dark);
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+
+.nota-reserva {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #625b6c;
+}
+
+.columnas-reserva .politicas-uso {
+  margin: 0;
+}
+
+.columnas-reserva .columnas-politicas {
+  margin-top: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pagina-reservacion [role="alert"] {
+  color: #972343;
+}
+
+.bloque-reserva a {
+  color: var(--purple-dark);
+  font-weight: bold;
+  text-underline-offset: 0.2em;
+  transition: color var(--duracion-interaccion);
+}
+
+.bloque-reserva a:hover {
+  color: var(--purple);
+}
+
+.acciones-reserva {
+  margin-top: 1.5rem;
+}
+
+.acciones-reserva a,
+.pagina-reservacion button {
+  border-radius: 0.625rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--purple-dark);
+  border: 1px solid var(--purple);
+  background: var(--white);
+  cursor: pointer;
+  transition: background-color var(--duracion-interaccion);
+}
+
+.acciones-reserva a:hover,
+.pagina-reservacion button:enabled:hover {
+  background: var(--purple-light);
+}
+
+.acciones-reserva button:disabled {
+  color: #63517d;
+  background: #e8dff7;
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+@media (max-width: 540px) {
+  .acciones-reserva {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.acciones-reserva button:enabled {
+  background: var(--purple);
+  color: var(--white);
+}
+
+.acciones-reserva button:enabled:hover {
+  background: var(--purple-dark);
+}
+
+.aviso-reserva {
+  padding: 1rem;
+  background: var(--purple-light);
+  color: var(--purple-dark);
+  border-radius: 0.75rem;
+  line-height: 1.5;
+}

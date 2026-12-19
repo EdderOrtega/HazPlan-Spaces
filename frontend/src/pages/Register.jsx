@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { enviarPeticion } from '../services/api.js'
 import { tieneFormatoDeCorreo } from './validarCorreo.js'
 import './Register.css'
@@ -54,6 +54,7 @@ function validarCampos(campos) {
 }
 
 function Register() {
+  const { state } = useLocation()
   const [campos, setCampos] = useState(CAMPOS_INICIALES)
   const [errores, setErrores] = useState({})
   const [mostrarContrasenas, setMostrarContrasenas] = useState(false)
@@ -118,7 +119,7 @@ function Register() {
           <div className="confirmacion-registro">
             <p role="status">Tu cuenta se creó correctamente.</p>
             <div className="acciones-confirmacion-registro">
-              <Link className="boton-registro" to="/login">Inicia sesión</Link>
+              <Link className="boton-registro" to="/login" state={state}>Inicia sesión</Link>
               <Link to="/">Regresar al inicio</Link>
             </div>
           </div>
@@ -157,7 +158,7 @@ function Register() {
               </button>
             </form>
             <div className="enlaces-registro">
-              <p>¿Ya tienes una cuenta? <Link to="/login">Inicia sesión</Link></p>
+              <p>¿Ya tienes una cuenta? <Link to="/login" state={state}>Inicia sesión</Link></p>
               <Link to="/">Regresar al inicio</Link>
             </div>
           </>

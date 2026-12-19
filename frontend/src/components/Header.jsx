@@ -12,7 +12,9 @@ function inicial(nombre) {
 function Header() {
   const { usuario, cargando, esAdministrador, cerrarSesion, expirada } = useAuth()
   const { cantidad, errorConsulta, actualizar, aviso, cerrarAviso } = useFavorites()
-  const { key, pathname } = useLocation()
+  const { key, pathname, state } = useLocation()
+  const regresoReserva = (pathname === '/login' || pathname === '/registro') && state?.reserva
+    ? { reserva: state.reserva } : null
   const navegar = useNavigate()
   const [menuAbierto, setMenuAbierto] = useState(false)
   const [cerrando, setCerrando] = useState(false)
@@ -109,10 +111,10 @@ function Header() {
           </div>
         ) : (
           <div className="header-actions">
-            <Link className="header-button header-button-outline" to="/registro">
+            <Link className="header-button header-button-outline" to="/registro" state={regresoReserva}>
               Crear cuenta
             </Link>
-            <Link className="header-button header-button-filled" to="/login">
+            <Link className="header-button header-button-filled" to="/login" state={regresoReserva}>
               Iniciar sesión
             </Link>
           </div>

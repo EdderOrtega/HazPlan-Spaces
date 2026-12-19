@@ -121,7 +121,7 @@ function DetalleEspacio({ id, rangoInicial }) {
             </div>
           </div>
           <SpaceFeatures caracteristicas={espacio.features} />
-          <SpaceAvailability espacioId={espacio.id} rangoInicial={rangoInicial}
+          <SpaceAvailability espacioId={espacio.id} precio={espacio.price} rangoInicial={rangoInicial}
             rango={rango} onSeleccionar={setRango} />
           <SpacePolicies key={espacio.id} espacioId={espacio.id} />
           <ReviewsSection key={'valoraciones-' + espacio.id} espacioId={espacio.id} />

@@ -61,9 +61,10 @@ export async function enviarPeticion(ruta, opciones = {}, mensajeError = 'No se 
   const panelUsuarios = ruta === '/api/users' || ruta.startsWith('/api/users/')
   const panelCategorias = modificacion && (ruta === '/api/categories' || ruta.startsWith('/api/categories/'))
   const panelCaracteristicas = modificacion && (ruta === '/api/features' || ruta.startsWith('/api/features/'))
+  const reservaciones = ruta === '/api/reservations' || ruta.startsWith('/api/reservations/')
   const favoritos = ruta === '/api/favorites' || ruta.startsWith('/api/favorites/')
   const elegibilidad = ruta.endsWith('/reviews/eligibility')
-  if (respuesta.status === 401 && (elegibilidad || favoritos || panelEspacios || panelUsuarios || panelCategorias || panelCaracteristicas)) {
+  if (respuesta.status === 401 && (reservaciones || elegibilidad || favoritos || panelEspacios || panelUsuarios || panelCategorias || panelCaracteristicas)) {
     eventosSesion.dispatchEvent(new Event('expirada'))
   }
   await comprobarRespuesta(respuesta, mensajeError)

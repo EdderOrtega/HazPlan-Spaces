@@ -15,16 +15,20 @@ import Home from './pages/Home.jsx'
 import ListSpaces from './pages/ListSpaces.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
+import ReservationSuccess from './pages/ReservationSuccess.jsx'
+import ReservationCheckout from './pages/ReservationCheckout.jsx'
+import { rutaReserva } from './components/disponibilidad.js'
 import SpaceDetails from './pages/SpaceDetails.jsx'
 import { useAuth } from './context/AuthContext.jsx'
 
 function SoloVisitantes() {
   const { autenticado, cargando } = useAuth()
   const { pathname, state } = useLocation()
+  const destinoReserva = rutaReserva(state?.reserva)
   const origen = state?.origen
   const regreso = pathname === '/login' && typeof origen === 'string'
-    && (origen === '/favoritos' || /^\/espacios\/[1-9]\d*$/.test(origen)) ? origen : '/'
-  if (autenticado) return <Navigate to={regreso} replace />
+    && (origen === '/favoritos' || /^\/reservaciones\/[1-9]\d*\/confirmacion$/.test(origen) || /^\/espacios\/[1-9]\d*$/.test(origen)) ? origen : '/'
+  if (autenticado) return <Navigate to={destinoReserva ?? regreso} replace />
   if (cargando) {
     return <main className="pagina-registro"><p className="estado-login" role="status">Comprobando sesión…</p></main>
   }
@@ -42,6 +46,8 @@ function App() {
           <Route path="/registro" element={<Register />} />
         </Route>
         <Route path="/espacios/:id" element={<SpaceDetails />} />
+        <Route path="/reservaciones/:id/confirmacion" element={<ReservationSuccess />} />
+        <Route path="/espacios/:id/reservar" element={<ReservationCheckout />} />
         <Route path="/favoritos" element={<Favorites />} />
         <Route element={<AdminRoute />}>
           <Route path="/administración" element={<Admin />} />

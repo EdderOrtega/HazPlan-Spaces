@@ -1,48 +1,16 @@
 import { useEffect, useState } from 'react'
-import { enviarPeticion } from '../services/api.js'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
+import { consultar, estimarPrecio, fechaValida, hayOcupacion, mensajeError, rutaReserva, validarRango } from './disponibilidad.js'
 import DateRangeCalendar from './DateRangeCalendar.jsx'
-import { cambiarMes, diasInclusivos, fechaISO, fechaLocal, formatearFecha, hoyEnMonterrey, sumarDias } from './fechasBusqueda.js'
+import { cambiarMes, diasInclusivos, formatearFecha, hoyEnMonterrey, sumarDias } from './fechasBusqueda.js'
 import './SpaceAvailability.css'
-
-function fechaValida(fecha) {
-  return typeof fecha === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(fecha) && fechaISO(fechaLocal(fecha)) === fecha
-}
-
-function validarRango({ inicio, fin }, hoy) {
-  if (!fechaValida(inicio) || !fechaValida(fin) || inicio > fin) return 'El rango de fechas no es válido.'
-  if (inicio < hoy) return 'La fecha inicial no puede ser anterior a hoy en Monterrey.'
-  if (diasInclusivos(inicio, fin) > 366) return 'Puedes seleccionar un máximo de 366 días, incluidos ambos extremos.'
-  return ''
-}
-
-function hayOcupacion({ inicio, fin }, ocupados) {
-  return ocupados.some(rango => rango.startDate <= fin && rango.endDate >= inicio)
-}
-
-async function consultar(espacioId, inicio, fin, signal) {
-  const parametros = new URLSearchParams({ startDate: inicio, endDate: fin })
-  const ruta = '/api/spaces/' + encodeURIComponent(espacioId) + '/availability?' + parametros
-  const respuesta = await enviarPeticion(ruta, { signal, cache: 'no-store' })
-  const { spaceId, startDate, endDate, today, occupiedRanges } = await respuesta.json()
-  if (spaceId !== espacioId || startDate !== inicio || endDate !== fin || !fechaValida(today) ||
-    !Array.isArray(occupiedRanges) || !occupiedRanges.every(rango =>
-      fechaValida(rango?.startDate) && fechaValida(rango.endDate) && inicio <= rango.startDate &&
-      rango.startDate <= rango.endDate && rango.endDate <= fin)) {
-    throw new Error('Respuesta de disponibilidad incompleta.')
-  }
-  return { inicio, fin, hoy: today, ocupados: occupiedRanges }
-}
-
-function mensajeError(error) {
-  if (error.tipo === 'conexion') return 'No pudimos conectar con el servidor. Comprueba tu conexión.'
-  if (error.status === 404) return 'Este espacio ya no existe.'
-  if (error.status === 400) return 'El periodo solicitado no es válido.'
-  return 'No pudimos consultar la disponibilidad de este espacio.'
-}
 
 const rangoOcupado = 'El rango incluye fechas ocupadas. Elige otro periodo.'
 
-function SpaceAvailability({ espacioId, rangoInicial, rango, onSeleccionar }) {
+function SpaceAvailability({ espacioId, precio, rangoInicial, rango, onSeleccionar }) {
+  const navegar = useNavigate()
+  const { autenticado, cargando: comprobandoSesion } = useAuth()
   const [consulta, setConsulta] = useState(() => {
     const hoy = hoyEnMonterrey()
     const inicio = fechaValida(rangoInicial?.inicio) && rangoInicial.inicio > hoy ? rangoInicial.inicio : hoy
@@ -60,8 +28,26 @@ function SpaceAvailability({ espacioId, rangoInicial, rango, onSeleccionar }) {
     const { signal } = controlador
     const { candidato, seleccionAnterior } = consulta
 
+    let recargando = false
     async function cargar() {
       try {
+        if (consulta.reserva) {
+          const reserva = consulta.reserva
+          const datos = await consultar(espacioId, reserva.inicio, reserva.fin, signal)
+          if (signal.aborted) return
+          const destino = rutaReserva(reserva)
+          if (!destino || validarRango(reserva, datos.hoy) || hayOcupacion(reserva, datos.ocupados)) {
+            onSeleccionar(null)
+            setEligiendoFin(false)
+            setAviso('Tu selección ya no está disponible. Elige nuevas fechas.')
+            recargando = true
+            setConsulta({ mes: cambiarMes(reserva.inicio, 0) })
+            return
+          }
+          navegar(destino)
+          return
+        }
+
         const finMeses = sumarDias(cambiarMes(mes, 2), -1)
         let datos = consulta.periodoVisible ?? await consultar(espacioId, mes, finMeses, signal)
         if (signal.aborted) return
@@ -92,13 +78,13 @@ function SpaceAvailability({ espacioId, rangoInicial, rango, onSeleccionar }) {
         if (fallo.status === 404) onSeleccionar(null)
         setError(mensajeError(fallo))
       } finally {
-        if (!signal.aborted) setCargando(false)
+        if (!signal.aborted && !recargando) setCargando(false)
       }
     }
 
     cargar()
     return () => controlador.abort()
-  }, [consulta, mes, espacioId, onSeleccionar])
+  }, [consulta, mes, espacioId, onSeleccionar, navegar])
 
   function solicitar(nuevaConsulta) {
     setAviso('')
@@ -127,9 +113,23 @@ function SpaceAvailability({ espacioId, rangoInicial, rango, onSeleccionar }) {
   const ampliable = eligiendoFin && inicio && inicio === fin
   const dias = rango ? diasInclusivos(inicio, fin) : 0
 
+  const estimacion = estimarPrecio(precio, dias)
+  const disponible = rango && periodo && !cargando && !comprobandoSesion && !error && !aviso &&
+    !validarRango(rango, periodo.hoy) && !hayOcupacion(rango, periodo.ocupados)
+
+  function reservar() {
+    if (!disponible) return
+    const reserva = { espacioId, inicio, fin }
+    if (!autenticado) {
+      navegar('/login', { state: { reserva } })
+      return
+    }
+    solicitar({ mes, reserva })
+  }
+
   let mensaje
   if (cargando) {
-    mensaje = <p role="status">{consulta.periodoVisible ? 'Comprobando el rango completo…'
+    mensaje = <p role="status">{consulta.reserva ? 'Verificando disponibilidad…' : consulta.periodoVisible ? 'Comprobando el rango completo…'
       : periodo ? 'Consultando los nuevos meses…' : 'Consultando disponibilidad…'}</p>
   } else if (error || aviso) {
     mensaje = (
@@ -166,6 +166,8 @@ function SpaceAvailability({ espacioId, rangoInicial, rango, onSeleccionar }) {
                 <div><dt>Inicio</dt><dd><time dateTime={inicio}>{formatearFecha(inicio)}</time></dd></div>
                 <div><dt>Fin</dt><dd><time dateTime={fin}>{formatearFecha(fin)}</time></dd></div>
                 <div><dt>Duración</dt><dd>{dias} {dias === 1 ? 'día' : 'días'}</dd></div>
+                <div><dt>Precio por día</dt><dd>{estimacion.diario}</dd></div>
+                <div><dt>Total estimado</dt><dd>{estimacion.total}</dd></div>
               </dl>
             ) : <p>Elige una fecha disponible para comenzar.</p>}
           </div>
@@ -177,8 +179,10 @@ function SpaceAvailability({ espacioId, rangoInicial, rango, onSeleccionar }) {
             onSeleccionar(null)
             if (error) solicitar({ mes })
           }}>Limpiar selección</button>
-          <button type="button" className="disponibilidad-reservar" disabled>Reservar espacio</button>
-          <p className="disponibilidad-proximamente">Las reservas estarán disponibles próximamente.</p>
+          <button type="button" className="disponibilidad-reservar" disabled={!disponible} onClick={reservar}>
+            {cargando && consulta.reserva ? 'Verificando…' : 'Reservar espacio'}
+          </button>
+          {rango && <p className="disponibilidad-estimacion">El servidor calculará el precio definitivo al confirmar la reservación.</p>}
         </aside>
       </div>
     </section>

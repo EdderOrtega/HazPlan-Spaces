@@ -1,0 +1,92 @@
+.exito-reserva {
+  box-sizing: border-box;
+  width: min(38rem, 92%);
+  margin: calc(var(--header-height) + 2rem) auto 2rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--purple-light);
+  border-radius: 1rem;
+  box-shadow: var(--sombra-tarjeta);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.marca-exito {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: auto;
+  background: #dcfce7;
+  color: #147543;
+  font-size: 2rem;
+  border-radius: 50%;
+}
+
+.exito-reserva h1 {
+  font-size: clamp(1.4rem, 4vw, 1.85rem);
+  color: var(--purple-dark);
+}
+
+.exito-reserva h2 {
+  font-size: 1.25rem;
+  margin: 1.75rem 0 0;
+}
+
+.exito-reserva p {
+  color: #554b63;
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+
+.exito-reserva dl > div,
+.exito-reserva nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+}
+
+.exito-reserva dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+.exito-reserva dl > div:last-child {
+  border-top: 1px solid var(--purple-light);
+  font-weight: bold;
+  color: var(--purple-dark);
+  font-size: 1.15rem;
+}
+
+.exito-reserva :is(a, button) {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--purple);
+  background: white;
+  color: var(--purple-dark);
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  transition: background-color var(--duracion-interaccion);
+}
+
+.exito-reserva a:first-child {
+  background: var(--purple);
+  color: white;
+}
+
+.exito-reserva :is(a, button):hover {
+  background: var(--purple-light);
+}
+
+.exito-reserva a:first-child:hover {
+  background: var(--purple-dark);
+}
+
+@media (max-width: 480px) {
+  .exito-reserva nav {
+    flex-direction: column;
+  }
+}

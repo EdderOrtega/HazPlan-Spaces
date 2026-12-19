@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { enviarPeticion } from '../services/api.js'
 import './SpacePolicies.css'
 
-function SpacePolicies({ espacioId }) {
+function SpacePolicies({ espacioId, ocultarVacias = false }) {
   const [politicas, setPoliticas] = useState(null)
   const [error, setError] = useState('')
   const [intento, setIntento] = useState(0)
@@ -24,6 +24,8 @@ function SpacePolicies({ espacioId }) {
     cargar()
     return () => controlador.abort()
   }, [espacioId, intento])
+
+  if (ocultarVacias && politicas?.length === 0) return null
 
   return (
     <section className="politicas-uso" aria-labelledby="titulo-politicas">

@@ -10,8 +10,8 @@ const formatoPrecio = new Intl.NumberFormat('es-MX', {
   currencyDisplay: 'code',
 })
 
-function SpaceCard({ espacio, urlImagenes, rango, valoracion }) {
-  const [foto, setFoto] = useState(null)
+export function FotoEspacio({ urlImagenes, nombreEspacio }) {
+  const [fotos, setFotos] = useState([])
 
   useEffect(() => {
     const controlador = new AbortController()
@@ -22,11 +22,15 @@ function SpaceCard({ espacio, urlImagenes, rango, valoracion }) {
         if (!respuesta.ok) return
 
         const imagenes = await respuesta.json()
-        const ruta = imagenes?.[0]?.imagePath
-        const nombre = typeof ruta === 'string' ? ruta.split(/[\\/]/).pop() : ''
-        if (nombre && nombre !== '.' && nombre !== '..' && !controlador.signal.aborted) {
-          setFoto(urlImagenes + '/' + encodeURIComponent(nombre))
+        const fotos = []
+        for (const imagen of imagenes) {
+          const ruta = imagen?.imagePath
+          const nombre = typeof ruta === 'string' ? ruta.split(/[\\/]/).pop() : ''
+          if (nombre && nombre !== '.' && nombre !== '..') {
+            fotos.push(urlImagenes + '/' + encodeURIComponent(nombre))
+          }
         }
+        if (!controlador.signal.aborted) setFotos(fotos)
       } catch {
         // Se conserva el marcador si no se puede consultar la fotografía.
       }
@@ -36,15 +40,19 @@ function SpaceCard({ espacio, urlImagenes, rango, valoracion }) {
     return () => controlador.abort()
   }, [urlImagenes])
 
+  return fotos.length ? (
+    <img className="foto-espacio" src={fotos[0]} alt={'Fotografía de ' + nombreEspacio}
+      loading="lazy" onError={() => setFotos(fotos.slice(1))} />
+  ) : (
+    <div className="foto-espacio foto-espacio-vacia">Sin fotografía</div>
+  )
+}
+
+function SpaceCard({ espacio, urlImagenes, rango, valoracion }) {
   return (
     <article className="tarjeta-espacio">
       <div className="marco-foto-espacio">
-        {foto ? (
-          <img className="foto-espacio" src={foto} alt={'Fotografía de ' + espacio.name}
-            loading="lazy" onError={() => setFoto(null)} />
-        ) : (
-          <div className="foto-espacio foto-espacio-vacia">Sin fotografía</div>
-        )}
+        <FotoEspacio key={urlImagenes} urlImagenes={urlImagenes} nombreEspacio={espacio.name} />
         <FavoriteButton espacio={espacio} />
       </div>
 

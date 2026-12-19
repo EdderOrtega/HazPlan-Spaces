@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { rutaReserva } from '../components/disponibilidad.js'
+import { Link, useLocation } from 'react-router-dom'
 import { consultarUsuario, useAuth } from '../context/AuthContext.jsx'
 import { enviarPeticion, obtenerTokenCsrf } from '../services/api.js'
 import { tieneFormatoDeCorreo } from './validarCorreo.js'
@@ -23,6 +24,7 @@ function mensajeDeError(error, validandoCredenciales = false) {
 }
 
 function Login() {
+  const { state } = useLocation()
   const { actualizarUsuario, error } = useAuth()
   const [correo, setCorreo] = useState('')
   const [contrasena, setContrasena] = useState('')
@@ -94,6 +96,7 @@ function Login() {
     <main className="pagina-registro pagina-login">
       <section className="tarjeta-registro" aria-labelledby="titulo-login">
         <h1 id="titulo-login">Iniciar sesión</h1>
+        {rutaReserva(state?.reserva) && <p role="status">Necesitas iniciar sesión para continuar con tu reservación.</p>}
         <form className="formulario-registro" onSubmit={iniciarSesion} noValidate>
           <div className="campo-registro">
             <label htmlFor="login-correo">Correo electrónico</label>
@@ -130,7 +133,7 @@ function Login() {
           </button>
         </form>
         <div className="enlaces-registro">
-          <p>¿Aún no tienes una cuenta? <Link to="/registro">Crear cuenta</Link></p>
+          <p>¿Aún no tienes una cuenta? <Link to="/registro" state={state}>Crear cuenta</Link></p>
           <Link to="/">Regresar al inicio</Link>
         </div>
       </section>
