@@ -5,6 +5,7 @@ target/
 # Configuracion local y credenciales
 .env
 .env.*
+!/frontend/.env.example
 *.local
 application-local.*
 application-*.local.*

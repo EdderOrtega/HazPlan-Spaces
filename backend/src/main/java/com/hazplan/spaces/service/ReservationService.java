@@ -23,13 +23,15 @@ public class ReservationService {
     private final UserRepository usuarios;
     private final SpaceRepository espacios;
     private final AvailabilityService disponibilidad;
+    private final EmailService correo;
 
     public ReservationService(ReservationRepository reservas, UserRepository usuarios,
-                              SpaceRepository espacios, AvailabilityService disponibilidad) {
+                              SpaceRepository espacios, AvailabilityService disponibilidad, EmailService correo) {
         this.reservas = reservas;
         this.usuarios = usuarios;
         this.espacios = espacios;
         this.disponibilidad = disponibilidad;
+        this.correo = correo;
     }
 
     @Transactional(readOnly = true)
@@ -63,6 +65,8 @@ public class ReservationService {
         BigDecimal tarifaDiaria = espacio.getPrice();
         BigDecimal total = tarifaDiaria.multiply(BigDecimal.valueOf(dias));
         LocalDateTime creacion = LocalDateTime.now(AvailabilityService.ZONA_MONTERREY);
-        return reservas.save(new Reservation(usuario, espacio, inicio, fin, creacion, tarifaDiaria, total));
+        Reservation reserva = reservas.save(new Reservation(usuario, espacio, inicio, fin, creacion, tarifaDiaria, total));
+        correo.programarConfirmacion(reserva, dias);
+        return reserva;
     }
 }

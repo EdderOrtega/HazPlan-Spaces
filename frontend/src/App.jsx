@@ -1,5 +1,6 @@
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import AdminRoute from './components/AdminRoute.jsx'
+import WhatsAppButton from './components/WhatsAppButton.jsx'
 import Header from './components/Header.jsx'
 import PieDePagina from './components/Footer.jsx'
 import AddCategory from './pages/AddCategory.jsx'
@@ -15,6 +16,7 @@ import Home from './pages/Home.jsx'
 import ListSpaces from './pages/ListSpaces.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
+import MyReservations from './pages/MyReservations.jsx'
 import ReservationSuccess from './pages/ReservationSuccess.jsx'
 import ReservationCheckout from './pages/ReservationCheckout.jsx'
 import { rutaReserva } from './components/disponibilidad.js'
@@ -27,7 +29,7 @@ function SoloVisitantes() {
   const destinoReserva = rutaReserva(state?.reserva)
   const origen = state?.origen
   const regreso = pathname === '/login' && typeof origen === 'string'
-    && (origen === '/favoritos' || /^\/reservaciones\/[1-9]\d*\/confirmacion$/.test(origen) || /^\/espacios\/[1-9]\d*$/.test(origen)) ? origen : '/'
+    && (origen === '/favoritos' || origen === '/reservaciones' || /^\/reservaciones\/[1-9]\d*\/confirmacion$/.test(origen) || /^\/espacios\/[1-9]\d*$/.test(origen)) ? origen : '/'
   if (autenticado) return <Navigate to={destinoReserva ?? regreso} replace />
   if (cargando) {
     return <main className="pagina-registro"><p className="estado-login" role="status">Comprobando sesión…</p></main>
@@ -40,15 +42,18 @@ function App() {
     <>
       <Header />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route element={<SoloVisitantes />}>
-          <Route path="/login" element={<Login />} />
-          <Route path="/registro" element={<Register />} />
-        </Route>
         <Route path="/espacios/:id" element={<SpaceDetails />} />
-        <Route path="/reservaciones/:id/confirmacion" element={<ReservationSuccess />} />
-        <Route path="/espacios/:id/reservar" element={<ReservationCheckout />} />
-        <Route path="/favoritos" element={<Favorites />} />
+        <Route element={<><Outlet /><WhatsAppButton /></>}>
+          <Route path="/" element={<Home />} />
+          <Route element={<SoloVisitantes />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/registro" element={<Register />} />
+          </Route>
+          <Route path="/reservaciones" element={<MyReservations />} />
+          <Route path="/reservaciones/:id/confirmacion" element={<ReservationSuccess />} />
+          <Route path="/espacios/:id/reservar" element={<ReservationCheckout />} />
+          <Route path="/favoritos" element={<Favorites />} />
+        </Route>
         <Route element={<AdminRoute />}>
           <Route path="/administración" element={<Admin />} />
           <Route path="/administracion" element={<Admin />} />

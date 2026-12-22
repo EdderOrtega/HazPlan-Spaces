@@ -1,0 +1,52 @@
+.contacto-whatsapp {
+  position: fixed;
+  z-index: 5;
+  right: calc(1.5rem + env(safe-area-inset-right));
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #25d366;
+  color: white;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+  cursor: pointer;
+  transition: background-color var(--duracion-interaccion), transform var(--duracion-interaccion);
+}
+
+.contacto-whatsapp:focus-visible {
+  outline: 3px solid var(--purple-dark);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .contacto-whatsapp:hover {
+    background: #159c50;
+    transform: translateY(-2px);
+  }
+}
+
+body:has(dialog[open]) .contacto-whatsapp {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .contacto-whatsapp {
+    right: calc(0.75rem + env(safe-area-inset-right));
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+  }
+
+  .contacto-whatsapp svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  body:has(input:focus, textarea:focus, select:focus, .menu-cuenta-header:not([hidden])) .contacto-whatsapp {
+    display: none;
+  }
+}

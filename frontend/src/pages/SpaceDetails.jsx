@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import ImageGallery from '../components/ImageGallery.jsx'
+import WhatsAppButton from '../components/WhatsAppButton.jsx'
 import ShareButton from '../components/ShareButton.jsx'
 import FavoriteButton from '../components/FavoriteButton.jsx'
 import { useFavorites } from '../context/FavoritesContext.jsx'
@@ -127,6 +128,7 @@ function DetalleEspacio({ id, rangoInicial }) {
           <ReviewsSection key={'valoraciones-' + espacio.id} espacioId={espacio.id} />
         </>
       )}
+      <WhatsAppButton nombreEspacio={espacio?.name} />
     </main>
   )
 }

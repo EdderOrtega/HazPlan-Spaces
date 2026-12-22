@@ -92,6 +92,7 @@ function Comprobante({ id }) {
         </>
       )}
       <nav aria-label="Después de la reservación">
+        <Link to="/reservaciones">Ver mis reservaciones</Link>
         <Link to="/">Volver al inicio</Link>
         {reserva && <Link to={'/espacios/' + reserva.spaceId}>Ver espacio</Link>}
       </nav>

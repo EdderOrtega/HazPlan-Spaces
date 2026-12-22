@@ -1,0 +1,143 @@
+.mis-reservaciones {
+  box-sizing: border-box;
+  flex: 1;
+  width: min(100%, 74rem);
+  padding: calc(var(--header-height) + 2rem) var(--content-padding) 3rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.mis-reservaciones h1 {
+  margin: 0 0 1.5rem;
+  color: var(--purple-dark);
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+}
+
+.lista-historial {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta-historial,
+.mensaje-historial {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--purple-light);
+  border-radius: 1rem;
+  background: var(--white);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.mensaje-historial {
+  text-align: center;
+  padding-block: 2.5rem;
+}
+
+.tarjeta-historial {
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecera-historial,
+.acciones-historial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cabecera-historial {
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #625b6c;
+}
+
+.cabecera-historial strong {
+  border-radius: 2rem;
+  padding: 0.35rem 0.75rem;
+  background: #f1eff4;
+  color: #51495d;
+}
+
+.cabecera-historial [data-estado="Próxima"] {
+  background: var(--purple-light);
+  color: var(--purple-dark);
+}
+
+.cabecera-historial [data-estado="En curso"] {
+  background: #dcfce7;
+  color: #146638;
+}
+
+.tarjeta-historial h2 {
+  font-size: 1.35rem;
+  margin: 1rem 0 0.35rem;
+}
+
+.tarjeta-historial p {
+  margin: 0;
+  color: #625b6c;
+}
+
+.tarjeta-historial dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  border-block: 1px solid var(--purple-light);
+  padding-block: 1.25rem;
+  margin-block: 1.25rem;
+}
+
+.tarjeta-historial dt {
+  color: #625b6c;
+  font-size: 0.9rem;
+}
+
+.tarjeta-historial dd {
+  margin: 0.35rem 0 0;
+  font-weight: 600;
+}
+
+.tarjeta-historial dl > div:last-child {
+  color: var(--purple-dark);
+}
+
+.acciones-historial {
+  margin-top: auto;
+}
+
+.mis-reservaciones :is(a, button) {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  background: var(--purple);
+  border: 1px solid var(--purple);
+  border-radius: 0.625rem;
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duracion-interaccion);
+}
+
+.mis-reservaciones :is(a, button):hover {
+  background: var(--purple-dark);
+}
+
+.acciones-historial a:last-child {
+  background: var(--white);
+  color: var(--purple-dark);
+}
+
+.acciones-historial a:last-child:hover {
+  background: var(--purple-light);
+}
+
+@media (max-width: 480px) {
+  .acciones-historial {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -17,6 +17,10 @@
   overflow-wrap: anywhere;
 }
 
+.tabla-espacios :is(th, td):first-child {
+  white-space: nowrap;
+}
+
 .tabla-espacios thead {
   background-color: var(--purple-light);
   color: var(--purple-dark);

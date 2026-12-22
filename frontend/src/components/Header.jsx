@@ -100,6 +100,7 @@ function Header() {
                 Mis favoritos
                 {cantidad != null && <span>{cantidad}</span>}
               </Link>
+              <Link to="/reservaciones" onClick={() => setMenuAbierto(false)}>Mis reservaciones</Link>
               {esAdministrador && (
                 <Link to="/administracion" onClick={() => setMenuAbierto(false)}>Administración</Link>
               )}
