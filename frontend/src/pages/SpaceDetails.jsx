@@ -9,9 +9,10 @@ import SpaceAvailability from '../components/SpaceAvailability.jsx'
 import ReviewsSection from '../components/ReviewsSection.jsx'
 import SpacePolicies from '../components/SpacePolicies.jsx'
 import SpaceFeatures from '../components/SpaceFeatures.jsx'
+import { ORIGEN_API } from '../services/api.js'
 import './SpaceDetails.css'
 
-const API_ESPACIOS = 'http://localhost:8080/api/spaces'
+const API_ESPACIOS = ORIGEN_API + '/api/spaces'
 const formatoPrecio = new Intl.NumberFormat('es-MX', {
   style: 'currency', currency: 'MXN', currencyDisplay: 'code',
 })

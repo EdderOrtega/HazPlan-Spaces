@@ -10,7 +10,6 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,7 +29,6 @@ import java.util.Set;
 
 @RestController
 @RequestMapping("/api/spaces")
-@CrossOrigin(origins = "http://localhost:5173")
 public class SpaceController {
 
     private static final int CODIGO_MYSQL_CLAVE_DUPLICADA = 1062;

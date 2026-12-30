@@ -37,8 +37,11 @@ public class SpaceImageService {
 
     private final SpaceImageRepository repositorioImagenes;
     private final SpaceRepository repositorioEspacios;
+    private final CloudinaryService cloudinary;
 
-    public SpaceImageService(SpaceImageRepository repositorioImagenes, SpaceRepository repositorioEspacios) {
+    public SpaceImageService(SpaceImageRepository repositorioImagenes, SpaceRepository repositorioEspacios,
+                             CloudinaryService cloudinary) {
+        this.cloudinary = cloudinary;
         this.repositorioImagenes = repositorioImagenes;
         this.repositorioEspacios = repositorioEspacios;
     }
@@ -59,6 +62,9 @@ public class SpaceImageService {
             return Optional.empty();
         }
 
+        if (cloudinary.activo()) {
+            return Optional.of(cloudinary.imagen(nombre));
+        }
         try {
             return resolverArchivoSeguro(rutaRegistrada)
                     .filter(Files::isReadable)
@@ -69,6 +75,15 @@ public class SpaceImageService {
     }
 
     void eliminarArchivoDeEspacio(Long id, String rutaRegistrada) {
+        if (cloudinary.activo()) {
+            if (rutaRegistrada != null) {
+                var ruta = RUTA_IMAGEN.matcher(rutaRegistrada);
+                if (ruta.matches()) {
+                    cloudinary.eliminar(ruta.group(1));
+                }
+            }
+            return;
+        }
         try {
             Optional<Path> archivo = resolverArchivoSeguro(rutaRegistrada);
             if (archivo.isPresent()) {
@@ -119,11 +134,19 @@ public class SpaceImageService {
         String nombre = UUID.randomUUID() + "." + extension;
         Path destino = DIRECTORIO_IMAGENES.resolve(nombre);
 
-        guardarArchivo(destino, contenido);
+        if (cloudinary.activo()) {
+            cloudinary.subir(nombre, contenido);
+        } else {
+            guardarArchivo(destino, contenido);
+        }
         try {
             return repositorioImagenes.saveAndFlush(new SpaceImage("uploads/" + nombre, espacio));
         } catch (RuntimeException error) {
-            eliminarArchivo(destino, error);
+            if (cloudinary.activo()) {
+                cloudinary.eliminar(nombre);
+            } else {
+                eliminarArchivo(destino, error);
+            }
             throw error;
         }
     }

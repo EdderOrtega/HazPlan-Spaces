@@ -1,7 +1,7 @@
 -- HazPlan Spaces | Datos ficticios para MySQL 8.0.16 o posterior.
 -- Importar UNA sola vez, antes de iniciar Spring Boot. Requiere una base nueva.
 -- Si hazplan_spaces_demo ya existe, detener la importación. No usar --force.
--- Las fotos se instalan por separado. Ver database/INSTALACION.md.
+-- El backend copia automáticamente las fotografías de la demo al iniciar.
 SET NAMES utf8mb4;
 
 CREATE DATABASE hazplan_spaces_demo CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;

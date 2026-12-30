@@ -32,3 +32,6 @@ settings-security.xml
 Thumbs.db
 
 backend/uploads/
+
+# Fotos antiguas sin permiso de redistribución confirmado
+/frontend/public/images/categories/*.jpg

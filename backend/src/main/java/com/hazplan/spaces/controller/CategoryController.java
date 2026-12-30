@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
 import java.util.Map;
@@ -74,13 +75,9 @@ public class CategoryController {
     }
 
     @GetMapping("/{id}/image")
-    public ResponseEntity<Resource> obtenerImagen(@PathVariable("id") Long id) {
+    public ResponseEntity<Resource> obtenerImagen(@PathVariable("id") Long id) throws IOException {
         try {
-            return servicio.obtenerImagen(id)
-                    .map(imagen -> ResponseEntity.ok()
-                            .contentType(imagen.getFilename().endsWith(".png") ? MediaType.IMAGE_PNG : MediaType.IMAGE_JPEG)
-                            .body(imagen))
-                    .orElseGet(() -> ResponseEntity.notFound().build());
+            return RespuestaImagen.servir(servicio.obtenerImagen(id));
         } catch (NoSuchElementException error) {
             return ResponseEntity.notFound().build();
         }

@@ -1,4 +1,4 @@
-export const ORIGEN_API = 'http://localhost:8080'
+export const ORIGEN_API = import.meta.env.DEV ? 'http://localhost:8080' : ''
 
 const eventosSesion = new EventTarget()
 

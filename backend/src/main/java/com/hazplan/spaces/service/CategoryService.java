@@ -47,8 +47,10 @@ public class CategoryService {
     private final CategoryRepository repositorio;
 
     private final SpaceRepository espacios;
+    private final CloudinaryService cloudinary;
 
-    public CategoryService(CategoryRepository repositorio, SpaceRepository espacios) {
+    public CategoryService(CategoryRepository repositorio, SpaceRepository espacios, CloudinaryService cloudinary) {
+        this.cloudinary = cloudinary;
         this.espacios = espacios;
         this.repositorio = repositorio;
     }
@@ -88,13 +90,18 @@ public class CategoryService {
         boolean archivoCreado = false;
         boolean registrada = false;
         try {
-            Files.createDirectories(UPLOADS);
-            validarDirectorio(UPLOADS);
-            Files.createDirectories(DIRECTORIO);
-            validarDirectorio(DIRECTORIO);
-            try (OutputStream salida = Files.newOutputStream(destino, CREATE_NEW, WRITE)) {
+            if (cloudinary.activo()) {
+                cloudinary.subir(nombre, contenido);
                 archivoCreado = true;
-                salida.write(contenido);
+            } else {
+                Files.createDirectories(UPLOADS);
+                validarDirectorio(UPLOADS);
+                Files.createDirectories(DIRECTORIO);
+                validarDirectorio(DIRECTORIO);
+                try (OutputStream salida = Files.newOutputStream(destino, CREATE_NEW, WRITE)) {
+                    archivoCreado = true;
+                    salida.write(contenido);
+                }
             }
             Category categoria = repositorio.saveAndFlush(new Category(titulo, descripcion, PREFIJO_RUTA + nombre));
             registrada = true;
@@ -110,13 +117,17 @@ public class CategoryService {
             throw error;
         } finally {
             if (archivoCreado && !registrada) {
-                eliminarArchivoSinCategoria(destino);
+                eliminarImagen(PREFIJO_RUTA + nombre);
             }
         }
     }
 
     public Optional<Resource> obtenerImagen(Long id) {
-        return rutaSegura(obtenerCategoria(id).getImagePath()).map(FileSystemResource::new);
+        String ruta = obtenerCategoria(id).getImagePath();
+        if (cloudinary.activo()) {
+            return nombreImagen(ruta).map(cloudinary::imagen);
+        }
+        return rutaSegura(ruta).map(FileSystemResource::new);
     }
 
     @Transactional
@@ -132,14 +143,22 @@ public class CategoryService {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
                 @Override
                 public void afterCommit() {
-                    rutaSegura(ruta).ifPresentOrElse(CategoryService.this::eliminarArchivoSinCategoria,
-                            () -> LOGGER.warn("Imagen ausente o ruta no válida para la categoría {}", id));
+                    eliminarImagen(ruta);
                 }
             });
         }
     }
 
-    private Optional<Path> rutaSegura(String ruta) {
+    private void eliminarImagen(String ruta) {
+        if (cloudinary.activo()) {
+            nombreImagen(ruta).ifPresent(cloudinary::eliminar);
+        } else {
+            rutaSegura(ruta).ifPresentOrElse(this::eliminarArchivoSinCategoria,
+                    () -> LOGGER.warn("Imagen ausente o ruta no válida para la categoría"));
+        }
+    }
+
+    private Optional<String> nombreImagen(String ruta) {
         if (ruta == null) {
             return Optional.empty();
         }
@@ -148,7 +167,15 @@ public class CategoryService {
             return Optional.empty();
         }
 
-        Path archivo = DIRECTORIO.resolve(coincidencia.group(1)).normalize();
+        return Optional.of(coincidencia.group(1));
+    }
+
+    private Optional<Path> rutaSegura(String ruta) {
+        var nombre = nombreImagen(ruta);
+        if (nombre.isEmpty()) {
+            return Optional.empty();
+        }
+        Path archivo = DIRECTORIO.resolve(nombre.get()).normalize();
         if (!archivo.startsWith(DIRECTORIO)) {
             return Optional.empty();
         }
