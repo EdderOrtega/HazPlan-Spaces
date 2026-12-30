@@ -2,6 +2,8 @@
 
 Aplicación web para buscar y reservar por día canchas deportivas, quintas, salones y terrazas en Monterrey y su área metropolitana.
 
+[Visitar HazPlan Spaces](https://haz-plan-spaces.vercel.app/)
+
 ## Tecnologías
 
 - Backend con Java 22, Spring Boot, Spring Security y Spring Data JPA.
